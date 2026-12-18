@@ -236,3 +236,90 @@ main{display:none}
 .outbox{max-height:150px;overflow:auto;border-radius:12px;border:1px solid rgba(110,190,255,.18);background:rgba(2,6,14,.86);padding:10px 12px}
 .outbox pre{margin:0;font:400 9.5px/1.6 var(--mono);color:#a9e7c8;white-space:pre}
 .btn.primary.sm{height:28px;padding:0 12px;font-size:10px}
+
+/* ---- expanded, legible HUD view ---- */
+.hud{padding:1.5vh 1vw}
+.hudbox{width:min(1360px,98vw);max-height:97vh}
+.hudbody{padding:16px 26px 32px}
+.hudbody section::before{height:70px;margin:-16px -26px 14px}
+.hudbody #scheduling::before{display:none}
+.hudbody .sec-head h2{font-size:31px;letter-spacing:-.01em}
+.hudbody .sec-lede{font-size:14px;line-height:1.7;max-width:105ch}
+.hudbody .panel{padding:18px 20px;border-radius:16px}
+.hudbody .panel-title{font-size:11.5px;letter-spacing:.17em;margin-bottom:12px}
+.hudbody .panel-title b{font-weight:600}
+.hudbody .muted{font-size:13px;line-height:1.65}
+.hudbody .matrix td,.hudbody .matrix th{padding:8px 9px;font-size:13px}
+.hudbody .matrix input{width:66px;font-size:14px;padding:7px 6px;border-radius:8px}
+.hudbody .matrix table{min-width:0;width:100%}
+.hudbody .btn{font-size:13px;padding:9px 15px;border-radius:9px}
+.hudbody .btn.sm{font-size:12.5px;padding:8px 13px}
+.hudbody .btn.primary{box-shadow:0 0 20px rgba(79,195,255,.35)}
+.hudbody label.fld{font-size:10.5px;letter-spacing:.16em}
+.hudbody label.fld input,.hudbody .fld select{font-size:14px;padding:8px 10px}
+.hudbody .gantt{height:118px}
+.hudbody .gantt-axis{font-size:11px}
+.hudbody .queue{gap:8px;min-height:74px}
+.hudbody .counters{font-size:13px}
+.hudbody .grid-3{grid-template-columns:400px minmax(0,1fr) 452px;gap:16px}
+.hudbody .grid-2{gap:16px}
+.hudbody .codebox{max-height:338px}
+.hudbody .codebox pre{font-size:11.5px;line-height:1.66}
+.hudbody .outbox{max-height:196px}
+.hudbody .outbox pre{font-size:10.5px;line-height:1.62}
+@media(max-width:1200px){
+  .hudbody .grid-3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .hudbody .grid-3 > .codecol{grid-column:1/-1}
+}
+@media(max-width:760px){
+  .hudbody .grid-3{grid-template-columns:minmax(0,1fr)}
+  .hudbody .panel{padding:14px}
+}
+
+.hudbody .colstack{display:flex;flex-direction:column;gap:16px;min-width:0}
+.hudbody .colstack > .panel{margin:0}
+.hudbody .colstack .matrix{overflow-x:auto}
+.hudbody .colstack .matrix table{width:100%;min-width:0}
+.hudbody .colstack .matrix td,.hudbody .colstack .matrix th{padding:5px 5px;font-size:11.5px;white-space:nowrap}
+.hudbody .colstack .matrix .rowlab{font-size:12px}
+.hudbody .colstack .counters{display:flex;flex-wrap:wrap;font-size:11.5px;gap:6px 16px;align-items:baseline}
+.hudbody .colstack .counters>div{display:flex;gap:6px;align-items:baseline}
+.hudbody .colstack .counters b{display:inline;margin:0;font-size:13px}
+.hudbody .grid-3{grid-template-columns:340px minmax(0,1fr) 402px}
+.hudbody .gantt{height:84px}
+.hudbody .queue{min-height:58px}
+.hudbody .abbr{margin:-2px 0 8px;font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--muted,#7c8fa6);opacity:.8}
+.hudbody .hintcard{margin-top:18px;padding:14px 16px;border-radius:14px;border:1px solid rgba(79,195,255,.16);background:rgba(79,195,255,.04)}
+.hudbody .panel{position:relative}
+.hudbody .zoombtn{position:absolute;top:9px;right:11px;width:22px;height:22px;border-radius:6px;border:1px solid rgba(79,195,255,.28);background:rgba(79,195,255,.07);color:#bfe9ff;font-size:11px;line-height:1;display:grid;place-items:center;cursor:pointer;opacity:.45;transition:opacity .18s,background .18s;padding:0}
+.hudbody .panel:hover .zoombtn{opacity:.95}
+.hudbody .zoombtn:hover{background:rgba(79,195,255,.2)}
+.hudbody .panel-title{cursor:pointer}
+.hudbody .panel.zoomed{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);right:auto;bottom:auto;width:min(1336px,calc(100vw - 32px));max-height:calc(100vh - 32px);z-index:80;overflow:auto;margin:0!important;padding:24px 28px;border-radius:18px;border:1px solid rgba(79,195,255,.42);background:linear-gradient(160deg,#0b1724,#0a1018 60%,#0b1622);box-shadow:0 0 0 100vmax rgba(3,7,12,.85),0 30px 90px rgba(0,0,0,.65)}
+.hudbody .panel.zoomed .zoombtn{top:16px;right:20px;opacity:1;width:26px;height:26px;font-size:12px}
+.hudbody .panel.zoomed .panel-title{font-size:13px}
+.hudbody #fcfs-code.zoomed{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:26px;row-gap:0;align-items:start}
+.hudbody #fcfs-code.zoomed>p.panel-title:nth-of-type(1){grid-column:1;grid-row:1;margin-bottom:10px}
+.hudbody #fcfs-code.zoomed>div:nth-of-type(1){grid-column:1;grid-row:2/4;min-width:0;max-height:none;column-count:2;column-gap:26px;overflow:visible}
+.hudbody #fcfs-code.zoomed>div:nth-of-type(1) pre{font-size:13px;line-height:1.62}
+.hudbody #fcfs-code.zoomed>div:nth-of-type(2){grid-column:2;grid-row:1;margin-top:2px!important}
+.hudbody #fcfs-code.zoomed>p.panel-title:nth-of-type(2){grid-column:2;grid-row:2;margin:14px 0 8px!important}
+.hudbody #fcfs-code.zoomed>div:nth-of-type(3){grid-column:2;grid-row:3;min-width:0}
+.hudbody .panel.zoomed .codebox{max-height:none}
+.hudbody .panel.zoomed .codebox pre{font-size:14px;line-height:1.85}
+.hudbody .panel.zoomed .outbox{max-height:none}
+.hudbody .panel.zoomed .outbox pre{font-size:13px;line-height:1.75}
+.hudbody .panel.zoomed .matrix td,.hudbody .panel.zoomed .matrix th{font-size:14px;padding:10px 14px}
+.hudbody .panel.zoomed .counters{font-size:14px;gap:10px 26px}
+.hudbody .panel.zoomed .counters b{font-size:17px}
+.hudbody .panel.zoomed .gantt{height:auto;margin:14px 0 8px}
+.hudbody .panel.zoomed .gantt-lane{height:148px}
+.hudbody .panel.zoomed .gantt-block{top:12px;bottom:12px;font-size:15px;border-radius:8px}
+.hudbody .panel.zoomed .gantt-axis{font-size:12px}
+.hudbody .panel.zoomed .queue{min-height:120px;gap:12px}
+.hudbody .panel.zoomed .btn{font-size:14px;padding:11px 20px}
+.hudbody .panel.zoomed label.fld input{font-size:16px;padding:10px 12px}
+.hudbody .panel.zoomed .matrix input{width:90px;font-size:15px;padding:9px 8px}
+.hudbody .hintcard ol{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+.hudbody .hintcard li{font-size:12px;line-height:1.5;color:var(--muted,#93a6bd);display:flex;gap:9px}
+.hudbody .hintcard li b{flex:0 0 18px;height:18px;border-radius:6px;display:grid;place-items:center;font-size:10.5px;color:#bfe9ff;background:rgba(79,195,255,.14);border:1px solid rgba(79,195,255,.3)}
