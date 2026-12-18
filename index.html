@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/holo.css?v=1797610260">
+<link rel="stylesheet" href="assets/holo.css?v=1797611820">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -213,7 +213,14 @@
       </div>
     </div>
 
-        <div class="grid-3 reveal" style="margin-top:18px;align-items:start" id="fcfs-sim">
+        <div class="simbar reveal">
+      <button class="btn primary runbig" id="simRun">▶ run</button>
+      <button class="btn ghost" id="simReset">reset</button>
+      <span class="simstatus" id="simStatus">ready — 4 processes</span>
+      <span class="simhint">one run drives the timeline, the code and the results together</span>
+    </div>
+
+    <div class="grid-3 reveal" style="margin-top:18px;align-items:start" id="fcfs-sim">
       <div class="panel">
         <p class="panel-title"><b>1 · enter your processes</b></p>
         <div class="matrix" id="procTable"></div>
@@ -231,9 +238,9 @@
           <p class="panel-title"><b>how to read this</b></p>
           <ol>
             <li><b>1</b> type arrival and burst — the table rebuilds as you type</li>
-            <li><b>2</b> press run to watch the ready queue and timeline fill</li>
+            <li><b>2</b> press run at the top — the timeline animates, the code executes, the results fill</li>
             <li><b>3</b> the same run is printed by the code on the right</li>
-            <li><b>4</b> read completion, turnaround and waiting below</li>
+            <li><b>4</b> read completion, turnaround and waiting</li>
           </ol>
         </div>
       </div>
@@ -248,9 +255,7 @@
           <div class="queue" id="queueVis"><span class="muted">— idle —</span></div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-          <button class="btn primary" id="playBtn">▶ run</button>
-          <button class="btn" id="stepBtn">step</button>
-          <button class="btn ghost" id="resetBtn">reset</button>
+          <button class="btn primary" id="playBtn" style="display:none">▶ run</button><button class="btn" id="stepBtn" style="display:none">step</button><button class="btn ghost" id="resetBtn" style="display:none">reset</button>
           <span class="muted" id="clockOut" style="margin-left:auto;font-family:var(--mono)">t = 0</span>
         </div>
       </div>
@@ -266,7 +271,7 @@
         <p class="panel-title"><b>3 · the code</b> · running live</p>
         <div class="codebox"><pre id="codeSrc" aria-label="FCFS source code"></pre></div>
         <div style="display:flex;gap:8px;align-items:center;margin-top:10px">
-          <button class="btn primary sm" id="codeRun">▶ run</button>
+          <button class="btn primary sm" id="codeRun" style="display:none">▶ run</button>
           <span class="muted" id="codeStatus" style="font-family:var(--mono);font-size:10px">ready</span>
         </div>
         <p class="panel-title" style="margin:12px 0 6px"><b>output</b></p>
@@ -1010,33 +1015,36 @@
   fix();
   new MutationObserver(fix).observe(box,{childList:true,subtree:true});
 })();
+</script>
+
+<script>
 (function(){
-  var sim = document.getElementById('fcfs-sim');
-  if(!sim) return;
-  function toggle(p,b){
-    var on = p.classList.toggle('zoomed');
-    if(b){ b.textContent = on ? '✕' : '⤢'; b.title = on ? 'close' : 'expand'; b.setAttribute('aria-label', on ? 'close panel' : 'expand panel'); }
-    if(on){ var body=document.getElementById('hudbody'); if(body) body.style.overflow='hidden'; }
-    else { var body2=document.getElementById('hudbody'); if(body2) body2.style.overflow=''; }
-  }
-  function wire(p){
-    if(p.querySelector('.zoombtn')) return;
-    var b=document.createElement('button');
-    b.type='button'; b.className='zoombtn'; b.textContent='⤢'; b.title='expand'; b.setAttribute('aria-label','expand panel');
-    b.addEventListener('click',function(e){ e.stopPropagation(); toggle(p,b); });
-    p.appendChild(b);
-    var t=p.querySelector('.panel-title');
-    if(t) t.addEventListener('click',function(){ toggle(p,b); });
-  }
-  var list = sim.querySelectorAll(':scope > .panel, :scope > .colstack > .panel');
-  for(var i=0;i<list.length;i++) wire(list[i]);
-  window.addEventListener('keydown',function(e){
-    if(e.key!=='Escape') return;
-    var z=document.querySelector('#fcfs-sim .panel.zoomed');
-    if(!z) return;
-    e.preventDefault(); e.stopPropagation();
-    toggle(z, z.querySelector('.zoombtn'));
-  }, true);
+  var run=document.getElementById('simRun'), rst=document.getElementById('simReset'), st=document.getElementById('simStatus');
+  var play=document.getElementById('playBtn'), reset=document.getElementById('resetBtn'), cr=document.getElementById('codeRun');
+  if(!run || !play) return;
+  function count(){ var t=document.getElementById('procTable'); return t ? t.querySelectorAll('tbody tr').length : 0; }
+  function stats(){ var s=document.getElementById('schedStats'); return s ? s.innerText.replace(/\s+/g,' ').trim() : ''; }
+  function idle(){ if(st) st.textContent='ready — '+count()+' processes'; }
+  idle();
+  run.addEventListener('click', function(){
+    if(run.dataset.busy==='1'){ if(play) play.click(); return; }
+    if(cr) cr.click();
+    if(st) st.textContent='running — '+count()+' processes';
+    run.dataset.busy='1'; run.textContent='▶ running';
+    if(play) play.click();
+    var iv=setInterval(function(){
+      if(play.textContent.indexOf('pause')>=0) return;
+      clearInterval(iv);
+      run.dataset.busy='0'; run.textContent='▶ run';
+      var raw=stats(), aw=(raw.match(/avg waiting\s*([\d.]+)/i)||[])[1], at=(raw.match(/avg turnaround\s*([\d.]+)/i)||[])[1];
+      if(st) st.textContent='done — '+count()+' processes'+(at?' · avg turnaround '+at:'')+(aw?' · avg waiting '+aw:'');
+    }, 180);
+  });
+  if(rst) rst.addEventListener('click', function(){ if(reset) reset.click(); idle(); });
+  var tbl=document.getElementById('procTable');
+  if(tbl) tbl.addEventListener('input', idle);
+  var pc=document.getElementById('procCount');
+  if(pc) pc.addEventListener('change', idle);
 })();
 </script>
 </body>
