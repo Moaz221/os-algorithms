@@ -410,7 +410,7 @@ mark{background:rgba(217,167,90,.28);color:#f7ecd8;border-radius:1px;padding:0 1
    ============================================================ */
 @keyframes riseIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 @keyframes fadeIn2{from{opacity:0}to{opacity:1}}
-@keyframes drawIn{from{opacity:.2;transform:scaleX(.82);transform-origin:left center}to{opacity:1;transform:none}}
+@keyframes drawIn{from{transform:scaleX(.82);transform-origin:left center}to{transform:none}}
 @keyframes chipIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
 
 html{scroll-behavior:smooth}
@@ -446,7 +446,8 @@ body.ready .scroll-cue{animation:fadeIn2 .9s 1.05s both}
 .gnode:hover{filter:brightness(1.25)}
 
 /* gantt + frames: the change itself is animated, not just the container */
-.gantt-block{animation:drawIn .42s cubic-bezier(.2,.7,.2,1) both}
+.gantt-block{animation:drawIn .42s cubic-bezier(.2,.7,.2,1) both;opacity:.34}
+.gantt-block.lit{opacity:1}
 .gantt-block.lit{transition:opacity .3s ease,box-shadow .3s ease}
 .frame,.memcell,.refstring span{transition:background .35s ease,border-color .35s ease,color .35s ease,box-shadow .35s ease,transform .35s ease}
 .seqcard{animation:fadeIn2 .4s ease both}
