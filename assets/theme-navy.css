@@ -403,3 +403,59 @@ mark{background:rgba(217,167,90,.28);color:#f7ecd8;border-radius:1px;padding:0 1
     max-height:66vh;
   }
 }
+
+
+/* ============================================================
+   MOTION — entrance, hover, transitions. Restrained.
+   ============================================================ */
+@keyframes riseIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes fadeIn2{from{opacity:0}to{opacity:1}}
+@keyframes drawIn{from{opacity:.2;transform:scaleX(.82);transform-origin:left center}to{opacity:1;transform:none}}
+@keyframes chipIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+
+html{scroll-behavior:smooth}
+
+/* hero: staggered entrance once the boot overlay clears */
+body.ready .hero .eyebrow{animation:riseIn .75s .08s both cubic-bezier(.2,.7,.2,1)}
+body.ready .hero-title{animation:riseIn .95s .2s both cubic-bezier(.2,.7,.2,1)}
+body.ready .hero-sub{animation:riseIn .9s .36s both cubic-bezier(.2,.7,.2,1)}
+body.ready .hero-meta .chip{animation:chipIn .6s both cubic-bezier(.2,.7,.2,1)}
+body.ready .hero-meta .chip:nth-child(1){animation-delay:.5s}
+body.ready .hero-meta .chip:nth-child(2){animation-delay:.58s}
+body.ready .hero-meta .chip:nth-child(3){animation-delay:.66s}
+body.ready .hero-meta .chip:nth-child(4){animation-delay:.74s}
+body.ready .pipeline{animation:fadeIn2 .9s .82s both}
+body.ready .scroll-cue{animation:fadeIn2 .9s 1.05s both}
+
+/* reveal gets a longer, softer curve than the base sheet */
+.reveal{transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1)}
+
+/* hover: lift, never bounce */
+.algo,.panel,.chip,.btn,.pill,.qcard,.team li,.sresult{
+  transition:transform .28s cubic-bezier(.2,.7,.2,1),border-color .28s ease,
+             background .28s ease,box-shadow .28s ease,color .2s ease;
+}
+.algo:hover{transform:translateY(-3px);box-shadow:0 24px 48px -34px rgba(0,0,0,.95)}
+.chip:hover{transform:translateY(-1px);border-color:var(--line-2);color:var(--ink)}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(1px) scale(.99)}
+.pill:hover{transform:translateY(-1px)}
+.qcard:hover{border-color:var(--line-2)}
+.team li:hover{transform:translateX(3px);background:rgba(120,160,220,.10)}
+.gnode{cursor:pointer;transition:transform .25s ease,filter .25s ease}
+.gnode:hover{filter:brightness(1.25)}
+
+/* gantt + frames: the change itself is animated, not just the container */
+.gantt-block{animation:drawIn .42s cubic-bezier(.2,.7,.2,1) both}
+.gantt-block.lit{transition:opacity .3s ease,box-shadow .3s ease}
+.frame,.memcell,.refstring span{transition:background .35s ease,border-color .35s ease,color .35s ease,box-shadow .35s ease,transform .35s ease}
+.seqcard{animation:fadeIn2 .4s ease both}
+.sresult{animation:riseIn .22s ease both}
+
+/* counters read as numbers that move, not text that is replaced */
+.counters b,.belady b{font-variant-numeric:tabular-nums}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
