@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  var PALETTE = ['#5eead4', '#7aa2ff', '#a78bfa', '#f2c46b', '#ff8a65', '#4dd0e1', '#c084fc', '#9ccc65'];
+  var PALETTE = ['#7db4ff', '#f2d49b', '#a9cfff', '#5b9bf0', '#e8c07d', '#cfe3ff', '#8fbcff', '#f7e6c2'];
 
   var ALGOS = {
     fcfs: {
@@ -249,8 +249,9 @@
       d.className = 'gantt-block' + (s.cut ? ' cut' : '');
       d.style.left = (s.start / ms * 100) + '%';
       d.style.width = Math.max(0.6, (s.end - s.start) / ms * 100) + '%';
-      d.style.background = 'linear-gradient(180deg,' + PALETTE[s.pid % PALETTE.length] + ',' +
-        shade(PALETTE[s.pid % PALETTE.length]) + ')';
+      var base = PALETTE[s.pid % PALETTE.length];
+      d.style.background = 'linear-gradient(180deg,' + tint(base, 0.42) + ' 0%,' + base + ' 45%,' +
+        shade(base) + ' 100%)';
       d.dataset.start = s.start;
       d.dataset.end = s.end;
       d.title = sim.results[s.pid].p + ' · ' + s.start + '–' + s.end;
@@ -263,9 +264,15 @@
     el.axis.innerHTML = out.join('');
   }
 
+  function tint(hex, k) {
+    var r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
+    r = Math.round(r + (255 - r) * k); g = Math.round(g + (255 - g) * k); b = Math.round(b + (255 - b) * k);
+    return 'rgb(' + r + ',' + g + ',' + b + ')';
+  }
+
   function shade(hex) {
     var r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
-    r = Math.round(r * 0.45); g = Math.round(g * 0.45); b = Math.round(b * 0.55);
+    r = Math.round(r * 0.74); g = Math.round(g * 0.74); b = Math.round(b * 0.84);
     return 'rgb(' + r + ',' + g + ',' + b + ')';
   }
 
