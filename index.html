@@ -36,22 +36,22 @@
     <div class="platform"><div class="disc"></div><div class="ring1"></div><div class="ring2"></div></div>
     <div class="holo-title"><h1>Operating<br>Systems</h1><div class="sub">18 algorithms · runnable</div></div>
     <div class="panelgrid" id="panelGrid">
-      <div class="panel3d" data-sec="metrics" style="transform:translate3d(-410px,-196px,70px) rotateY(13deg)">
+      <div class="panel3d" data-sec="metrics" style="transform:translate3d(-424px,-196px,70px) rotateY(13deg)">
         <span class="pnum">01</span><div class="ico">∑</div><h3>Metrics</h3>
         <ul><li>Turnaround</li><li>Waiting time</li><li>Throughput</li><li>CPU utilisation</li></ul></div>
-      <div class="panel3d" data-sec="scheduling" style="transform:translate3d(-444px,4px,20px) rotateY(14deg)">
+      <div class="panel3d" data-sec="scheduling" style="transform:translate3d(-458px,4px,20px) rotateY(14deg)">
         <span class="pnum">02</span><div class="ico">▤</div><h3>CPU Scheduling</h3>
         <ul><li>FCFS · SJF · SRTF</li><li>Round Robin</li><li>Priority (P / NP)</li><li>Priority + RR</li></ul></div>
-      <div class="panel3d" data-sec="deadlock" style="transform:translate3d(-398px,194px,-30px) rotateY(12deg)">
+      <div class="panel3d" data-sec="deadlock" style="transform:translate3d(-412px,194px,-30px) rotateY(12deg)">
         <span class="pnum">03</span><div class="ico">◍</div><h3>Deadlock</h3>
         <ul><li>Banker's safety</li><li>Request algorithm</li><li>RAG · wait-for</li><li>Detection</li></ul></div>
-      <div class="panel3d" data-sec="allocation" style="transform:translate3d(410px,-196px,70px) rotateY(-13deg)">
+      <div class="panel3d" data-sec="allocation" style="transform:translate3d(400px,-196px,70px) rotateY(-13deg)">
         <span class="pnum">04</span><div class="ico">▦</div><h3>Allocation</h3>
         <ul><li>First-fit</li><li>Best-fit</li><li>Worst-fit</li><li>Fragmentation</li></ul></div>
-      <div class="panel3d" data-sec="paging" style="transform:translate3d(444px,4px,20px) rotateY(-14deg)">
+      <div class="panel3d" data-sec="paging" style="transform:translate3d(434px,4px,20px) rotateY(-14deg)">
         <span class="pnum">05</span><div class="ico">▭</div><h3>Paging</h3>
         <ul><li>Address translation</li><li>Bit widths</li><li>Segmentation</li><li>Limit check</li></ul></div>
-      <div class="panel3d" data-sec="replacement" style="transform:translate3d(398px,194px,-30px) rotateY(-12deg)">
+      <div class="panel3d" data-sec="replacement" style="transform:translate3d(388px,194px,-30px) rotateY(-12deg)">
         <span class="pnum">06</span><div class="ico">◫</div><h3>Page Replacement</h3>
         <ul><li>FIFO · Optimal</li><li>LRU</li><li>Belady's anomaly</li><li>Fault curve</li></ul></div>
     </div>
@@ -622,8 +622,8 @@
   if (!reduce) {
     var tx = 0, ty = 0, cx = 0, cy = 0;
     window.addEventListener('pointermove', function(e){
-      tx = (e.clientX / window.innerWidth - .5) * 14;
-      ty = (e.clientY / window.innerHeight - .5) * 10;
+      tx = (e.clientX / window.innerWidth - .5) * 8;
+      ty = (e.clientY / window.innerHeight - .5) * 6;
     });
     (function loop(){
       cx += (tx - cx) * .08; cy += (ty - cy) * .08;
