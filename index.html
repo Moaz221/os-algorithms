@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OS // ALGORITHMS — Operating System Algorithms, Made Runnable</title>
+<meta name="description" content="An interactive project on operating-system algorithms: CPU scheduling, deadlock avoidance and detection, contiguous memory allocation, paging and page replacement. Every algorithm runs, step by step.">
+<meta name="theme-color" content="#05070b">
+<meta property="og:title" content="OS // ALGORITHMS">
+<meta property="og:description" content="Eighteen operating-system algorithms, each one running live: CPU scheduling, deadlock, memory allocation, paging, page replacement.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2305070b'/%3E%3Crect x='7' y='13' width='5' height='6' rx='1' fill='%235eead4'/%3E%3Crect x='14' y='8' width='5' height='16' rx='1' fill='%237aa2ff'/%3E%3Crect x='21' y='15' width='5' height='4' rx='1' fill='%23ff6b3d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="is-booting">
+
+<!-- ============================ BOOT ============================ -->
+<div id="boot" role="status" aria-label="Loading">
+  <div class="boot-inner">
+    <div class="boot-tag">kernel · initialising</div>
+    <div id="bootlog"></div>
+    <div class="boot-bar"><i id="bootbar"></i></div>
+    <div class="boot-skip">press enter to skip</div>
+  </div>
+</div>
+
+<div class="progress" id="progress"></div>
+
+<!-- ============================ NAV ============================ -->
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top"><span class="dot"></span> OS // ALGORITHMS</a>
+  <nav class="navlinks" id="navlinks">
+    <a href="#overview">Overview</a>
+    <a href="#metrics">Metrics</a>
+    <a href="#scheduling">Scheduling</a>
+    <a href="#deadlock">Deadlock</a>
+    <a href="#allocation">Allocation</a>
+    <a href="#paging">Paging</a>
+    <a href="#replacement">Replacement</a>
+  </nav>
+</header>
+
+<!-- ============================ HERO ============================ -->
+<main id="top">
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="eyebrow">Operating Systems · Project</div>
+    <h1 class="hero-title">Every algorithm<br><em>runs here.</em></h1>
+    <p class="hero-sub">Eighteen algorithms from the operating-systems course — CPU scheduling, deadlock handling, contiguous allocation, paging and page replacement — rebuilt as live simulations you can drive one time unit at a time.</p>
+    <div class="hero-meta">
+      <span class="chip"><b>18</b> algorithms</span>
+      <span class="chip"><b>6</b> chapters</span>
+      <span class="chip"><b>0</b> dependencies</span>
+      <span class="chip">runs in the browser</span>
+    </div>
+    <div class="pipeline" aria-hidden="true">
+      <i style="animation-delay:0s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.4s"></i>
+      <i style="animation-delay:.6s"></i><i style="animation-delay:.8s"></i><i style="animation-delay:1s"></i>
+      <i style="animation-delay:1.2s"></i><i style="animation-delay:1.4s"></i><i style="animation-delay:1.6s"></i>
+      <i style="animation-delay:1.8s"></i><i style="animation-delay:2s"></i><i style="animation-delay:2.2s"></i>
+      <i style="animation-delay:2.4s"></i><i style="animation-delay:2.6s"></i><i style="animation-delay:2.8s"></i>
+      <i style="animation-delay:3s"></i><i style="animation-delay:3.2s"></i><i style="animation-delay:3.4s"></i>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>scroll</span><i></i></div>
+</section>
+
+<!-- ============================ OVERVIEW ============================ -->
+<section class="block" id="overview">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">00</div>
+      <h2>Project overview</h2>
+    </div>
+    <div class="grid-2 reveal" style="margin-top:34px">
+      <div>
+        <p class="sec-lede" style="margin:0 0 18px">
+          Operating-system theory is usually taught as static diagrams: a Gantt chart printed on a slide,
+          a page table drawn once, a matrix that either is or is not safe. This project turns each of those
+          diagrams into a running model. Change a burst time and the chart is rebuilt. Add a request and the
+          safety check executes in front of you. Step a reference string and watch a page fault evict a victim.
+        </p>
+        <p class="sec-lede" style="margin:0 0 18px">
+          The algorithms are the ones covered in the course lectures on CPU scheduling, deadlock handling,
+          memory management and virtual memory. Nothing is simplified away: the tie-breaking rules, the
+          preemption points and the metrics are the ones the theory specifies.
+        </p>
+        <p class="sec-lede" style="margin:0">
+          Every simulator is deterministic. The same input always produces the same timeline, so a result can
+          be checked by hand, line by line, against the worked examples.
+        </p>
+      </div>
+      <div class="panel">
+        <p class="panel-title"><b>scope</b> · what is inside</p>
+        <div class="grid-2" style="gap:12px">
+          <div class="algo"><span class="tag">Chapter 01</span><h4>Metrics</h4><p>Turnaround, waiting, response, throughput — the quantities every scheduling algorithm is judged by.</p></div>
+          <div class="algo"><span class="tag">Chapter 02</span><h4>CPU scheduling</h4><p>Seven policies: FCFS, SJF, SRTF, Round Robin, Priority (non-preemptive and preemptive) and Priority + RR.</p></div>
+          <div class="algo"><span class="tag">Chapter 03</span><h4>Deadlock</h4><p>Banker's safety and resource-request, resource-allocation graphs, wait-for graphs and multi-instance detection.</p></div>
+          <div class="algo"><span class="tag">Chapter 04</span><h4>Allocation</h4><p>First-fit, best-fit and worst-fit over a fragmented memory, with the resulting holes.</p></div>
+          <div class="algo"><span class="tag">Chapter 05</span><h4>Paging</h4><p>Logical to physical translation, bit widths, and segmentation with limit checking.</p></div>
+          <div class="algo"><span class="tag">Chapter 06</span><h4>Replacement</h4><p>FIFO, Optimal and LRU on a live reference string, including Belady's anomaly.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel reveal" style="margin-top:18px">
+      <p class="panel-title"><b>team</b> · project members</p>
+      <ol class="team">
+        <li><b>01</b>Moaz Ragab Kamel</li>
+        <li><b>02</b>Mostafa Waleed Mostafa</li>
+        <li><b>03</b>Mohamed Mamdoh Mamdoh Mohamed</li>
+        <li><b>04</b>Mohamed Abdelwahab Mohamed</li>
+        <li><b>05</b>Mohamed walled sameir</li>
+        <li><b>06</b>Mohamed Alaa eldin abdelazeiz</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ METRICS ============================ -->
+<section class="block" id="metrics">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">01</div>
+      <h2>Metrics</h2>
+    </div>
+    <p class="sec-lede reveal">Before an algorithm can be judged, its output has to be measured. These are the five criteria used throughout the scheduling chapter, and the two formulas that turn a finished timeline into numbers.</p>
+
+    <div class="grid-3 reveal" style="margin-top:38px">
+      <div class="algo"><span class="tag">formula</span><h4>TAT = Completion − Arrival</h4><p>Turnaround time: the total time a process spends in the system, from arrival to completion.</p></div>
+      <div class="algo"><span class="tag">formula</span><h4>WT = TAT − Burst</h4><p>Waiting time: the time spent sitting in the ready queue. Everything in TAT that is not execution.</p></div>
+      <div class="algo"><span class="tag">criteria</span><h4>Maximise / minimise</h4><p>Maximise CPU utilisation and throughput. Minimise turnaround, waiting and response time.</p></div>
+    </div>
+
+    <div class="panel reveal" style="margin-top:26px">
+      <p class="panel-title"><b>metrics lab</b> · enter a finished schedule, read the numbers</p>
+      <div class="matrix" id="metricsTable"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <button class="btn sm" data-metric-add>+ process</button>
+        <button class="btn sm ghost" data-metric-reset>reset</button>
+      </div>
+      <div class="counters" style="margin-top:18px" id="metricsOut"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SCHEDULING ============================ -->
+<section class="block" id="scheduling">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">02</div>
+      <h2>CPU scheduling</h2>
+    </div>
+    <p class="sec-lede reveal">Seven policies over the same process set. The engine is one model — a ready queue, a clock and a dispatch rule — so the difference you see between two runs is the difference between the algorithms, not between two pieces of code.</p>
+
+    <div class="panel reveal" style="margin-top:34px">
+      <p class="panel-title"><b>policy</b> · choose the dispatch rule</p>
+      <div class="pill-row" id="algoPills"></div>
+      <p class="muted" id="algoNote" style="margin:14px 0 0;min-height:44px"></p>
+    </div>
+
+    <div class="grid-2 reveal" style="margin-top:18px;align-items:start">
+      <div class="panel">
+        <p class="panel-title"><b>process set</b> · arrival / burst / priority</p>
+        <div class="matrix" id="procTable"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+          <button class="btn sm" data-proc-add>+ process</button>
+          <button class="btn sm ghost" data-proc-clear>clear</button>
+          <select id="preset" style="max-width:230px;margin-left:auto"></select>
+        </div>
+        <div class="grid-2" style="margin-top:16px;gap:12px">
+          <label class="fld">time quantum<input type="number" id="quantum" value="20" min="1" max="99"></label>
+          <label class="fld">playback speed<input type="number" id="speed" value="6" min="1" max="30"></label>
+        </div>
+      </div>
+
+      <div class="panel">
+        <p class="panel-title"><b>timeline</b> · Gantt</p>
+        <div class="gantt" id="gantt"><div class="gantt-lane" id="ganttLane"></div><div class="playhead" id="playhead" style="left:0;opacity:0"></div></div>
+        <div class="gantt-axis" id="ganttAxis"></div>
+        <div style="margin-top:16px">
+          <p class="panel-title" style="margin-bottom:8px"><b>ready queue</b></p>
+          <div class="queue" id="queueVis"><span class="muted">— idle —</span></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px">
+          <button class="btn primary" id="playBtn">▶ run</button>
+          <button class="btn" id="stepBtn">step</button>
+          <button class="btn ghost" id="resetBtn">reset</button>
+          <span class="muted" id="clockOut" style="margin-left:auto;font-family:var(--mono)">t = 0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel reveal" style="margin-top:18px">
+      <p class="panel-title"><b>results</b> · per process, from the completed timeline</p>
+      <div class="matrix" id="schedResults"></div>
+      <div class="counters" style="margin-top:16px" id="schedStats"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ DEADLOCK ============================ -->
+<section class="block" id="deadlock">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">03</div>
+      <h2>Deadlock</h2>
+    </div>
+    <p class="sec-lede reveal">Five algorithms, in the order the theory uses them: the safety check that decides whether a state can be entered at all, the request check that guards each allocation, the graph rule for single-instance resources, and the two detection procedures.</p>
+
+    <div class="panel reveal" style="margin-top:34px">
+      <div class="pill-row" id="dlPills">
+        <button class="pill on" data-dl="banker">Banker's safety</button>
+        <button class="pill" data-dl="request">Resource-request</button>
+        <button class="pill" data-dl="rag">Allocation graph</button>
+        <button class="pill" data-dl="waitfor">Wait-for graph</button>
+        <button class="pill" data-dl="detect">Detection</button>
+      </div>
+      <p class="muted" id="dlNote" style="margin:14px 0 0;min-height:44px"></p>
+    </div>
+
+    <!-- BANKER -->
+    <div class="dl-panel" data-panel="banker" style="margin-top:18px">
+      <div class="grid-2" style="align-items:start">
+        <div class="panel">
+          <p class="panel-title"><b>state</b> · allocation, maximum claim, available</p>
+          <div class="matrix" id="bankerTables"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+            <button class="btn sm" data-banker-reset>load worked example</button>
+            <button class="btn sm ghost" data-banker-add>+ process</button>
+          </div>
+        </div>
+        <div class="panel">
+          <p class="panel-title"><b>safety algorithm</b> · Work / Finish</p>
+          <div id="bankerRun">
+            <div class="readout" id="bankerWork"></div>
+            <div class="step-log" id="bankerLog" style="margin-top:14px"></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
+            <button class="btn primary" id="bankerRunBtn">run safety check</button>
+            <button class="btn ghost" id="bankerStepBtn">step</button>
+          </div>
+          <div style="margin-top:18px">
+            <p class="panel-title" style="margin-bottom:8px"><b>safe sequence</b></p>
+            <div class="seq" id="bankerSeq"><span class="muted">not computed</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESOURCE REQUEST -->
+    <div class="dl-panel" data-panel="request" hidden style="margin-top:18px">
+      <div class="grid-2" style="align-items:start">
+        <div class="panel">
+          <p class="panel-title"><b>state</b> · same state, one incoming request</p>
+          <div class="matrix" id="reqTables"></div>
+          <div class="grid-2" style="margin-top:14px;gap:12px">
+            <label class="fld">process<select id="reqProc"></select></label>
+            <label class="fld">request vector (comma separated)<input type="text" id="reqVec" value="1,0,2"></label>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+            <button class="btn primary" id="reqBtn">evaluate request</button>
+            <button class="btn ghost" id="reqReset">load worked example</button>
+          </div>
+        </div>
+        <div class="panel">
+          <p class="panel-title"><b>decision</b> · three checks, then a safety test</p>
+          <div class="step-log" id="reqLog"></div>
+          <div id="reqVerdict" style="margin-top:16px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RAG -->
+    <div class="dl-panel" data-panel="rag" hidden style="margin-top:18px">
+      <div class="grid-2" style="align-items:start">
+        <div class="panel">
+          <p class="panel-title"><b>resource-allocation graph</b> · claim edges are dashed</p>
+          <div class="graph-wrap"><svg id="ragSvg" viewBox="0 0 640 400"></svg></div>
+          <div class="legend">
+            <span><i style="background:var(--ink-3)"></i>claim</span>
+            <span><i style="background:var(--gold)"></i>request</span>
+            <span><i style="background:var(--mint)"></i>assignment</span>
+            <span><i style="background:var(--ember)"></i>cycle</span>
+          </div>
+        </div>
+        <div class="panel">
+          <p class="panel-title"><b>algorithm</b> · grant only if no cycle forms</p>
+          <div class="grid-2" style="gap:12px">
+            <label class="fld">process<select id="ragProc"></select></label>
+            <label class="fld">resource<select id="ragRes"></select></label>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+            <button class="btn primary" id="ragRequest">request resource</button>
+            <button class="btn ghost" id="ragReset">reset graph</button>
+          </div>
+          <div class="step-log" id="ragLog" style="margin-top:16px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WAIT-FOR -->
+    <div class="dl-panel" data-panel="waitfor" hidden style="margin-top:18px">
+      <div class="grid-2" style="align-items:start">
+        <div class="panel">
+          <p class="panel-title"><b>wait-for graph</b> · click a process, then the one it waits for</p>
+          <div class="graph-wrap"><svg id="wfSvg" viewBox="0 0 640 400"></svg></div>
+          <p class="muted" style="margin:10px 0 0">A cycle in this graph means deadlock, because every resource type has a single instance.</p>
+        </div>
+        <div class="panel">
+          <p class="panel-title"><b>cycle search</b> · depth-first, O(n²)</p>
+          <div class="step-log" id="wfLog"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
+            <button class="btn ghost" id="wfReset">reset graph</button>
+            <button class="btn" id="wfExample">load cycle</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DETECTION -->
+    <div class="dl-panel" data-panel="detect" hidden style="margin-top:18px">
+      <div class="grid-2" style="align-items:start">
+        <div class="panel">
+          <p class="panel-title"><b>state</b> · allocation, current requests, available</p>
+          <div class="matrix" id="detTables"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+            <button class="btn sm" data-det-reset>load worked example</button>
+            <button class="btn sm ghost" data-det-add>+ process</button>
+          </div>
+        </div>
+        <div class="panel">
+          <p class="panel-title"><b>detection algorithm</b> · Work / Finish</p>
+          <div class="readout" id="detWork"></div>
+          <div class="step-log" id="detLog" style="margin-top:14px"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
+            <button class="btn primary" id="detRunBtn">run detection</button>
+            <button class="btn ghost" id="detStepBtn">step</button>
+            <button class="btn ghost" id="det36">worked example · P2 requests C</button>
+          </div>
+          <div style="margin-top:18px">
+            <p class="panel-title" style="margin-bottom:8px"><b>deadlocked set</b></p>
+            <div class="seq" id="detSeq"><span class="muted">not computed</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ALLOCATION ============================ -->
+<section class="block" id="allocation">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">04</div>
+      <h2>Contiguous allocation</h2>
+    </div>
+    <p class="sec-lede reveal">Three placement policies over the same set of free holes. They differ only in which hole is chosen, and that single choice decides how much usable memory is left behind.</p>
+
+    <div class="panel reveal" style="margin-top:34px">
+      <div class="pill-row" id="fitPills">
+        <button class="pill on" data-fit="first">First-fit</button>
+        <button class="pill" data-fit="best">Best-fit</button>
+        <button class="pill" data-fit="worst">Worst-fit</button>
+      </div>
+      <p class="muted" id="fitNote" style="margin:14px 0 0"></p>
+    </div>
+
+    <div class="grid-2 reveal" style="margin-top:18px;align-items:start">
+      <div class="panel">
+        <p class="panel-title"><b>memory</b> · 640 KB, OS resident in low memory</p>
+        <div class="memstrip" id="memstrip"></div>
+        <div class="legend">
+          <span><i style="background:rgba(255,107,61,.4)"></i>resident OS</span>
+          <span><i style="background:rgba(94,234,212,.5)"></i>allocated</span>
+          <span><i style="background:rgba(126,160,190,.35)"></i>hole</span>
+          <span><i style="background:rgba(242,196,107,.7)"></i>selected hole</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px">
+          <label class="fld" style="flex:1;min-width:120px">request size (KB)<input type="number" id="fitSize" value="120" min="1" max="600"></label>
+          <label class="fld" style="flex:1;min-width:120px">process label<input type="text" id="fitName" value="P1"></label>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+          <button class="btn primary" id="fitAlloc">allocate</button>
+          <button class="btn ghost" id="fitReset">reset memory</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <p class="panel-title"><b>result</b> · chosen hole and what is left</p>
+        <div class="step-log" id="fitLog"></div>
+        <div class="counters" style="margin-top:16px" id="fitStats"></div>
+        <p class="muted" style="margin-top:16px">Free memory that is large enough in total but split across holes cannot satisfy a request: that is external fragmentation, and it is what paging exists to remove.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PAGING ============================ -->
+<section class="block" id="paging">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">05</div>
+      <h2>Paging &amp; segmentation</h2>
+    </div>
+    <p class="sec-lede reveal">A logical address is not an address the memory unit understands. It is a pair — page and offset — that the page table turns into a frame and an offset. Both halves come out of the same number, by division and remainder.</p>
+
+    <div class="grid-2 reveal" style="margin-top:34px;align-items:start">
+      <div class="panel">
+        <p class="panel-title"><b>address translation</b> · paging</p>
+        <label class="fld">page size (bytes)<input type="number" id="pgSize" value="1024" min="16" step="1"></label>
+        <label class="fld" style="margin-top:12px">logical address<input type="number" id="pgAddr" value="2500" min="0"></label>
+        <input type="range" id="pgSlider" min="0" max="65535" value="2500">
+        <div class="readout" id="pgOut"></div>
+        <div class="bits" id="pgBits"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+          <button class="btn sm" data-pg="1024,2500">example · 1 KB, 2500</button>
+          <button class="btn sm" data-pg="2048,5000">example · 2 KB, 5000</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <p class="panel-title"><b>page table</b> · logical page → physical frame</p>
+        <div class="matrix" id="pageTable"></div>
+        <p class="muted" style="margin-top:14px">Frames are shown for a physical memory of 32 frames, so the frame number never needs more than five bits.</p>
+      </div>
+    </div>
+
+    <div class="grid-2 reveal" style="margin-top:18px;align-items:start">
+      <div class="panel">
+        <p class="panel-title"><b>address width</b> · how many bits each half needs</p>
+        <div class="grid-3" style="gap:12px">
+          <label class="fld">logical pages<input type="number" id="bitsPages" value="64" min="1"></label>
+          <label class="fld">page size<input type="number" id="bitsSize" value="1024" min="2"></label>
+          <label class="fld">physical frames<input type="number" id="bitsFrames" value="32" min="1"></label>
+        </div>
+        <div class="readout" id="bitsOut" style="margin-top:16px"></div>
+        <div class="bits" id="bitsVis"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn sm" data-bits="64,1024,32">example · 64 pages, 1 KB, 32 frames</button>
+          <button class="btn sm" data-bits="256,4096,64">example · 256 pages, 4 KB, 64 frames</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <p class="panel-title"><b>segmentation</b> · segment table with limit check</p>
+        <div class="matrix" id="segTable"></div>
+        <div class="grid-2" style="gap:12px;margin-top:14px">
+          <label class="fld">segment<select id="segPick"></select></label>
+          <label class="fld">offset<input type="number" id="segOff" value="200" min="0"></label>
+        </div>
+        <div class="readout" id="segOut" style="margin-top:14px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ REPLACEMENT ============================ -->
+<section class="block" id="replacement">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">06</div>
+      <h2>Page replacement</h2>
+    </div>
+    <p class="sec-lede reveal">When every frame is occupied and a page is missing, something must be evicted. FIFO evicts by arrival, LRU by last use, and Optimal by a future the system cannot see — which is exactly why it is the benchmark and not the implementation.</p>
+
+    <div class="panel reveal" style="margin-top:34px">
+      <div class="pill-row" id="repPills">
+        <button class="pill on" data-rep="fifo">FIFO</button>
+        <button class="pill" data-rep="opt">Optimal</button>
+        <button class="pill" data-rep="lru">LRU</button>
+      </div>
+      <div class="grid-2" style="margin-top:16px;gap:16px">
+        <label class="fld">reference string (comma separated)
+          <input type="text" id="refString" value="7,0,1,2,0,3,0,4,2,3,0,3,0,3,2,1,2,0,1,7,0,1">
+        </label>
+        <label class="fld"><span>frames · <b id="frameCount">3</b></span>
+          <input type="range" id="frameSlider" min="1" max="7" value="3">
+        </label>
+      </div>
+      <div class="refstring" id="refVis" style="margin-top:16px"></div>
+      <div class="frames" id="framesVis"></div>
+      <div class="counters" id="repCounters"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px">
+        <button class="btn primary" id="repPlay">▶ play</button>
+        <button class="btn" id="repStep">step</button>
+        <button class="btn ghost" id="repReset">reset</button>
+        <button class="btn ghost" id="repBelady">Belady comparison</button>
+      </div>
+      <div class="step-log" id="repLog" style="margin-top:16px"></div>
+    </div>
+
+    <div class="panel reveal" style="margin-top:18px" id="beladyPanel" hidden>
+      <p class="panel-title"><b>belady's anomaly</b> · more frames, more faults</p>
+      <p class="muted" style="margin:0 0 16px">The same reference string under FIFO with three frames and with four. A good algorithm would not get worse with more memory; FIFO can.</p>
+      <div class="grid-2" style="gap:18px">
+        <div>
+          <p class="panel-title" style="margin-bottom:8px"><b>3 frames</b></p>
+          <div class="frames" id="belady3"></div>
+          <div class="counters" id="belady3c"></div>
+        </div>
+        <div>
+          <p class="panel-title" style="margin-bottom:8px"><b>4 frames</b></p>
+          <div class="frames" id="belady4"></div>
+          <div class="counters" id="belady4c"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel reveal" style="margin-top:18px">
+      <p class="panel-title"><b>fault curve</b> · the same string, one to seven frames</p>
+      <div class="matrix" id="faultTable"></div>
+      <p class="muted" style="margin-top:12px">Computed live from the current reference string. Optimal is a lower bound; LRU tracks it closely; FIFO is the one that can move the wrong way.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>OS // ALGORITHMS · interactive project</span>
+  <span id="footstat">18 algorithms · 6 chapters</span>
+</footer>
+
+<script src="assets/app.js"></script>
+<script src="assets/cpu.js"></script>
+<script src="assets/deadlock.js"></script>
+<script src="assets/memory.js"></script>
+<script src="assets/paging.js"></script>
+<script src="assets/replace.js"></script>
+</body>
+</html>
