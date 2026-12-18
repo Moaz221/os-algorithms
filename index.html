@@ -2,56 +2,68 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OS // ALGORITHMS — Operating System Algorithms, Made Runnable</title>
-<meta name="description" content="An interactive project on operating-system algorithms: CPU scheduling, deadlock avoidance and detection, contiguous memory allocation, paging and page replacement. Every algorithm runs, step by step.">
-<meta name="theme-color" content="#050810">
-<meta property="og:title" content="OS // ALGORITHMS">
-<meta property="og:description" content="Eighteen operating-system algorithms, each one running live: CPU scheduling, deadlock, memory allocation, paging, page replacement.">
-<meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2305070b'/%3E%3Crect x='7' y='13' width='5' height='6' rx='1' fill='%235eead4'/%3E%3Crect x='14' y='8' width='5' height='16' rx='1' fill='%237aa2ff'/%3E%3Crect x='21' y='15' width='5' height='4' rx='1' fill='%23ff6b3d'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OS // ALGORITHMS — Operating Systems, Made Runnable</title>
+<meta name="theme-color" content="#03050c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/theme-navy.css">
+<link rel="stylesheet" href="assets/holo.css">
 </head>
-<body class="is-booting">
+<body>
 
-<!-- ============================ BOOT ============================ -->
-<div id="boot" role="status" aria-label="Loading">
-  <div class="boot-inner">
-    <div class="boot-tag">kernel · initialising</div>
-    <div id="bootlog"></div>
-    <div class="boot-bar"><i id="bootbar"></i></div>
-    <div class="boot-skip">press enter to skip</div>
+<nav class="topbar">
+  <a class="brand" href="#" id="brandHome"><span class="dot"></span>Operating Systems</a>
+  <div class="navlinks">
+    <a href="#" data-open="metrics">Metrics</a>
+    <a href="#" data-open="scheduling">Scheduling</a>
+    <a href="#" data-open="deadlock">Deadlock</a>
+    <a href="#" data-open="allocation">Allocation</a>
+    <a href="#" data-open="paging">Paging</a>
+    <a href="#" data-open="replacement">Replacement</a>
+  </div>
+  <div class="hsearch"><span class="si">⌕</span><input id="holoSearch" placeholder="Search algorithms…" autocomplete="off"></div>
+  <div class="wbtns"><b title="minimize">—</b><b title="maximize">▢</b><b title="close">✕</b></div>
+</nav>
+<div class="scene" id="scene">
+  <div class="stars"></div><div class="stars two"></div>
+  <div class="floor"></div>
+  <div class="stage" id="stage">
+    <div class="orbit spin"><span class="sat"></span></div>
+    <div class="orbit o2 spin rev"><span class="sat"></span></div>
+    <div class="orbit o3 spin"></div>
+    <div class="platform"><div class="disc"></div><div class="ring1"></div><div class="ring2"></div></div>
+    <div class="holo-title"><h1>Operating<br>Systems</h1><div class="sub">18 algorithms · runnable</div></div>
+    <div class="panelgrid" id="panelGrid">
+      <div class="panel3d" data-sec="metrics" style="transform:translate3d(-410px,-196px,70px) rotateY(13deg)">
+        <span class="pnum">01</span><div class="ico">∑</div><h3>Metrics</h3>
+        <ul><li>Turnaround</li><li>Waiting time</li><li>Throughput</li><li>CPU utilisation</li></ul></div>
+      <div class="panel3d" data-sec="scheduling" style="transform:translate3d(-444px,4px,20px) rotateY(14deg)">
+        <span class="pnum">02</span><div class="ico">▤</div><h3>CPU Scheduling</h3>
+        <ul><li>FCFS · SJF · SRTF</li><li>Round Robin</li><li>Priority (P / NP)</li><li>Priority + RR</li></ul></div>
+      <div class="panel3d" data-sec="deadlock" style="transform:translate3d(-398px,194px,-30px) rotateY(12deg)">
+        <span class="pnum">03</span><div class="ico">◍</div><h3>Deadlock</h3>
+        <ul><li>Banker's safety</li><li>Request algorithm</li><li>RAG · wait-for</li><li>Detection</li></ul></div>
+      <div class="panel3d" data-sec="allocation" style="transform:translate3d(410px,-196px,70px) rotateY(-13deg)">
+        <span class="pnum">04</span><div class="ico">▦</div><h3>Allocation</h3>
+        <ul><li>First-fit</li><li>Best-fit</li><li>Worst-fit</li><li>Fragmentation</li></ul></div>
+      <div class="panel3d" data-sec="paging" style="transform:translate3d(444px,4px,20px) rotateY(-14deg)">
+        <span class="pnum">05</span><div class="ico">▭</div><h3>Paging</h3>
+        <ul><li>Address translation</li><li>Bit widths</li><li>Segmentation</li><li>Limit check</li></ul></div>
+      <div class="panel3d" data-sec="replacement" style="transform:translate3d(398px,194px,-30px) rotateY(-12deg)">
+        <span class="pnum">06</span><div class="ico">◫</div><h3>Page Replacement</h3>
+        <ul><li>FIFO · Optimal</li><li>LRU</li><li>Belady's anomaly</li><li>Fault curve</li></ul></div>
+    </div>
   </div>
 </div>
-
-<div class="progress" id="progress"></div>
-
-<!-- ============================ NAV ============================ -->
-<header class="topbar" id="topbar">
-  <a class="brand" href="#top"><span class="dot"></span> OS&nbsp;//&nbsp;ALGORITHMS</a>
-  <nav class="navlinks" id="navlinks">
-    <a href="#overview"><i>01</i><span>Overview</span></a>
-    <a href="#metrics"><i>02</i><span>Metrics</span></a>
-    <a href="#scheduling"><i>03</i><span>Scheduling</span></a>
-    <a href="#deadlock"><i>04</i><span>Deadlock</span></a>
-    <a href="#allocation"><i>05</i><span>Allocation</span></a>
-    <a href="#paging"><i>06</i><span>Paging</span></a>
-    <a href="#replacement"><i>07</i><span>Replacement</span></a>
-  </nav>
-  <div class="searchbox" id="searchbox">
-    <span class="sicon" aria-hidden="true">⌕</span>
-    <input id="siteSearch" type="search" placeholder="Find an algorithm" autocomplete="off"
-           spellcheck="false" aria-label="Search algorithms and sections" role="combobox" aria-expanded="false" aria-controls="searchResults">
-    <kbd>/</kbd>
-    <div class="searchresults" id="searchResults" role="listbox" hidden></div>
+<div class="hud" id="hud"><div class="hudbox" id="hudbox">
+  <div class="hudbar"><span class="t" id="hudTitle">scheduler.app</span>
+    <div class="lights"><b data-act="min" title="minimize">—</b><b data-act="max" title="maximize">▢</b><b class="cl" data-act="close" title="close">✕</b></div>
   </div>
-</header>
+  <div class="hudbody" id="hudbody"></div>
+</div></div>
 
-<!-- ============================ HERO ============================ -->
 <main id="top">
 <section class="hero">
   <div class="hero-grid"></div>
@@ -527,17 +539,105 @@
   </div>
 </section>
 </main>
-
-<footer>
-  <span>OS // ALGORITHMS · interactive project</span>
-  <span id="footstat">18 algorithms · 6 chapters</span>
-</footer>
-
 <script src="assets/app.js"></script>
 <script src="assets/cpu.js"></script>
 <script src="assets/deadlock.js"></script>
 <script src="assets/memory.js"></script>
 <script src="assets/paging.js"></script>
 <script src="assets/replace.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var stage = document.getElementById('stage');
+  var scene = document.getElementById('scene');
+  var hud = document.getElementById('hud'), hudbody = document.getElementById('hudbody'), hudbox = document.getElementById('hudbox'), hudTitle = document.getElementById('hudTitle');
+  var home = document.getElementById('mainHolder');
+  var NAMES = {metrics:'metrics.app',scheduling:'scheduler.app',deadlock:'deadlock.app',allocation:'allocator.app',paging:'paging.app',replacement:'cache.app',overview:'about.app'};
+  var current = null;
+
+  /* move main into a holder so sections can be lent to the HUD */
+  var mainEl = document.querySelector('main');
+  var holder = document.createElement('div');
+  holder.id = 'mainHolder'; holder.style.display = 'none';
+  mainEl.parentNode.insertBefore(holder, mainEl);
+  holder.appendChild(mainEl);
+  mainEl.style.display = 'block';
+
+  function open(id){
+    var sec = document.getElementById(id);
+    if (!sec) return;
+    if (current) close(true);
+    hudbody.innerHTML = '';
+    hudbody.appendChild(sec);
+    sec.style.display = 'block';
+    hudTitle.textContent = NAMES[id] || id;
+    hud.classList.add('open');
+    hudbox.classList.remove('min');
+    current = id;
+    document.querySelectorAll('.panel3d').forEach(function(p){p.classList.toggle('dim', p.dataset.sec !== id);});
+  }
+  function close(silent){
+    if (!current) return;
+    var sec = document.getElementById(current);
+    if (sec) { document.querySelector('main').appendChild(sec); sec.style.display=''; }
+    hud.classList.remove('open'); hudbox.classList.remove('min');
+    current = null;
+    document.querySelectorAll('.panel3d').forEach(function(p){p.classList.remove('dim');});
+  }
+  document.querySelectorAll('.panel3d').forEach(function(p){
+    p.addEventListener('click', function(){ open(p.dataset.sec); });
+  });
+  document.querySelectorAll('[data-open]').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); open(a.dataset.open); });
+  });
+  document.getElementById('brandHome').addEventListener('click', function(e){ e.preventDefault(); close(); });
+  hud.addEventListener('click', function(e){ if (e.target === hud) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+  hudbox.querySelectorAll('[data-act]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var a = b.dataset.act;
+      if (a === 'close') close();
+      else if (a === 'min') hudbox.classList.toggle('min');
+      else if (a === 'max') hudbox.style.maxHeight = hudbox.style.maxHeight === 'none' ? '94vh' : 'none';
+    });
+  });
+
+  /* search */
+  var q = document.getElementById('holoSearch');
+  var IDX = [
+    ['metrics','metrics'],['turnaround','metrics'],['waiting','metrics'],['throughput','metrics'],
+    ['scheduling','scheduling'],['fcfs','scheduling'],['sjf','scheduling'],['srtf','scheduling'],['round robin','scheduling'],['rr','scheduling'],['priority','scheduling'],
+    ['deadlock','deadlock'],['banker','deadlock'],['rag','deadlock'],['wait-for','deadlock'],['detection','deadlock'],
+    ['allocation','allocation'],['first fit','allocation'],['best fit','allocation'],['worst fit','allocation'],['fragmentation','allocation'],
+    ['paging','paging'],['segmentation','paging'],['address','paging'],
+    ['replacement','replacement'],['fifo','replacement'],['lru','replacement'],['optimal','replacement'],['belady','replacement']
+  ];
+  q.addEventListener('keydown', function(e){
+    if (e.key !== 'Enter') return;
+    var v = q.value.trim().toLowerCase(); if (!v) return;
+    for (var i = 0; i < IDX.length; i++) if (IDX[i][0].indexOf(v) >= 0 || v.indexOf(IDX[i][0]) >= 0) { open(IDX[i][1]); q.blur(); return; }
+  });
+
+  /* parallax */
+  if (!reduce) {
+    var tx = 0, ty = 0, cx = 0, cy = 0;
+    window.addEventListener('pointermove', function(e){
+      tx = (e.clientX / window.innerWidth - .5) * 14;
+      ty = (e.clientY / window.innerHeight - .5) * 10;
+    });
+    (function loop(){
+      cx += (tx - cx) * .08; cy += (ty - cy) * .08;
+      stage.style.setProperty('--ry', cx.toFixed(2) + 'deg');
+      stage.style.setProperty('--rx', (-cy).toFixed(2) + 'deg');
+      document.querySelectorAll('.panel3d').forEach(function(p, i){
+        var depth = 1 + (i % 3) * 0.35;
+        p.style.marginLeft = (cx * depth * 1.4) + 'px';
+        p.style.marginTop = (cy * depth * 1.2) + 'px';
+      });
+      requestAnimationFrame(loop);
+    })();
+  }
+})();
+</script>
 </body>
 </html>
