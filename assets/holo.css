@@ -68,7 +68,7 @@ main{display:none}
 @keyframes spin{to{transform:rotateZ(360deg)}}
 /* title */
 .holo-title{position:absolute;left:50%;top:40%;width:100%;transform:translate(-50%,-50%) translateZ(90px);text-align:center;transform-style:preserve-3d}
-.holo-title h1{margin:0;font:800 clamp(38px,5.3vw,84px)/0.96 var(--sans);letter-spacing:-.045em;
+.holo-title h1{margin:0;font:800 clamp(36px,4.9vw,78px)/0.98 var(--sans);letter-spacing:-.045em;
   background:linear-gradient(180deg,#ffffff 6%,#cfe6ff 38%,#7fb6ff 62%,#3f7ae0 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 2px 0 rgba(120,190,255,.55)) drop-shadow(0 8px 0 rgba(30,70,160,.75)) drop-shadow(0 0 46px rgba(79,195,255,.75))}
@@ -90,10 +90,10 @@ main{display:none}
 .panel3d li::before{content:"•";color:#4fc3ff;text-shadow:0 0 10px #4fc3ff}
 .panel3d .pnum{position:absolute;top:12px;right:14px;font:600 9px var(--mono);letter-spacing:.2em;color:rgba(160,210,255,.55)}
 /* HUD window */
-.hud{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:3vh 3vw;
+.hud{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:2vh 2vw;
   background:radial-gradient(60% 60% at 50% 50%,rgba(3,8,18,.75),rgba(2,4,10,.94))}
 .hud.open{display:flex}
-.hudbox{width:min(1180px,96vw);max-height:94vh;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;
+.hudbox{width:min(1240px,97vw);max-height:96vh;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;
   background:linear-gradient(180deg,rgba(10,20,38,.96),rgba(6,12,24,.98));
   border:1px solid rgba(120,200,255,.55);box-shadow:0 0 0 1px rgba(10,30,60,.8),0 0 100px rgba(79,195,255,.35),0 60px 120px -60px #000}
 .hudbox.min{max-height:52px}
@@ -105,7 +105,10 @@ main{display:none}
   font:600 10px var(--mono);color:#a8cdf0;cursor:pointer}
 .hudbar .lights b:hover{background:rgba(79,195,255,.22);color:#fff}
 .hudbar .lights b.cl{color:#ff9a9a;border-color:rgba(255,140,140,.5)}
-.hudbody{overflow:auto;padding:22px 26px 40px}
+.hudbody{overflow:auto;padding:14px 24px 28px}
+.btn.primary{background:linear-gradient(180deg,#63c9ff,#3d8fe6);border-color:#7ad6ff;color:#03121f;
+  box-shadow:0 0 22px rgba(79,195,255,.45)}
+.btn.primary:hover{background:linear-gradient(180deg,#8ad9ff,#4f9ef5)}
 .hudbody .block{display:block!important;border:0;padding:0}
 /* flat fallback + mobile */
 @media(max-width:900px){
