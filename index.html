@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/holo.css?v=1797605400">
+<link rel="stylesheet" href="assets/holo.css?v=1797610260">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -215,7 +215,7 @@
 
         <div class="grid-3 reveal" style="margin-top:18px;align-items:start" id="fcfs-sim">
       <div class="panel">
-        <p class="panel-title"><b>process set</b> · arrival / burst</p>
+        <p class="panel-title"><b>1 · enter your processes</b></p>
         <div class="matrix" id="procTable"></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:flex-end">
           <label class="fld" style="max-width:132px">processes<input type="number" id="procCount" min="1" max="12" value="3"></label>
@@ -227,26 +227,43 @@
           <label class="fld" style="display:none">time quantum<input type="number" id="quantum" value="20" min="1" max="99"></label>
           <label class="fld">playback speed<input type="number" id="speed" value="6" min="1" max="30"></label>
         </div>
+        <div class="hintcard">
+          <p class="panel-title"><b>how to read this</b></p>
+          <ol>
+            <li><b>1</b> type arrival and burst — the table rebuilds as you type</li>
+            <li><b>2</b> press run to watch the ready queue and timeline fill</li>
+            <li><b>3</b> the same run is printed by the code on the right</li>
+            <li><b>4</b> read completion, turnaround and waiting below</li>
+          </ol>
+        </div>
       </div>
 
+      <div class="colstack">
       <div class="panel">
-        <p class="panel-title"><b>timeline</b> · Gantt</p>
+        <p class="panel-title"><b>2 · timeline</b> · Gantt</p>
         <div class="gantt" id="gantt"><div class="gantt-lane" id="ganttLane"></div><div class="playhead" id="playhead" style="left:0;opacity:0"></div></div>
         <div class="gantt-axis" id="ganttAxis"></div>
-        <div style="margin-top:16px">
-          <p class="panel-title" style="margin-bottom:8px"><b>ready queue</b></p>
+        <div style="margin-top:10px">
+          <p class="panel-title" style="margin-bottom:6px"><b>ready queue</b></p>
           <div class="queue" id="queueVis"><span class="muted">— idle —</span></div>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
           <button class="btn primary" id="playBtn">▶ run</button>
           <button class="btn" id="stepBtn">step</button>
           <button class="btn ghost" id="resetBtn">reset</button>
           <span class="muted" id="clockOut" style="margin-left:auto;font-family:var(--mono)">t = 0</span>
         </div>
       </div>
+      <div class="panel reveal" style="margin-top:18px">
+      <p class="panel-title"><b>4 · results</b> · per process</p>
+      <p class="abbr">ARR arrival · BST burst · FIN completion · TAT turnaround · WT waiting</p>
+      <div class="matrix" id="schedResults"></div>
+      <div class="counters" style="margin-top:12px" id="schedStats"></div>
+    </div>
+      </div>
 
       <div class="panel codecol" id="fcfs-code">
-        <p class="panel-title"><b>algorithm</b> · the code that runs</p>
+        <p class="panel-title"><b>3 · the code</b> · running live</p>
         <div class="codebox"><pre id="codeSrc" aria-label="FCFS source code"></pre></div>
         <div style="display:flex;gap:8px;align-items:center;margin-top:10px">
           <button class="btn primary sm" id="codeRun">▶ run</button>
@@ -257,11 +274,7 @@
       </div>
     </div>
 
-    <div class="panel reveal" style="margin-top:18px">
-      <p class="panel-title"><b>results</b> · per process, from the completed timeline</p>
-      <div class="matrix" id="schedResults"></div>
-      <div class="counters" style="margin-top:16px" id="schedStats"></div>
-    </div>
+    
   </div>
 </section>
 
@@ -442,7 +455,7 @@
           <span><i style="background:rgba(126,160,190,.35)"></i>hole</span>
           <span><i style="background:rgba(242,196,107,.7)"></i>selected hole</span>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
           <label class="fld" style="flex:1;min-width:120px">request size (KB)<input type="number" id="fitSize" value="120" min="1" max="600"></label>
           <label class="fld" style="flex:1;min-width:120px">process label<input type="text" id="fitName" value="P1"></label>
         </div>
@@ -547,7 +560,7 @@
       <div class="refstring" id="refVis" style="margin-top:16px"></div>
       <div class="frames" id="framesVis"></div>
       <div class="counters" id="repCounters"></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
         <button class="btn primary" id="repPlay">▶ play</button>
         <button class="btn" id="repStep">step</button>
         <button class="btn ghost" id="repReset">reset</button>
@@ -979,6 +992,51 @@
   if (clearBtn) clearBtn.addEventListener('click', function(){
     if (count) setTimeout(function(){ count.value = document.querySelectorAll('#procTable tbody tr').length; }, 0);
   });
+})();
+</script>
+
+<script>
+(function(){
+  var box = document.getElementById('schedResults');
+  if(!box || !window.MutationObserver) return;
+  var map = {process:'P',arrival:'ARR',burst:'BST',completion:'FIN',turnaround:'TAT',waiting:'WT',priority:'PRI'};
+  function fix(){
+    var ths = box.querySelectorAll('th');
+    for (var i=0;i<ths.length;i++){
+      var k = (ths[i].textContent||'').trim().toLowerCase();
+      if (map[k] && ths[i].textContent !== map[k]) ths[i].textContent = map[k];
+    }
+  }
+  fix();
+  new MutationObserver(fix).observe(box,{childList:true,subtree:true});
+})();
+(function(){
+  var sim = document.getElementById('fcfs-sim');
+  if(!sim) return;
+  function toggle(p,b){
+    var on = p.classList.toggle('zoomed');
+    if(b){ b.textContent = on ? '✕' : '⤢'; b.title = on ? 'close' : 'expand'; b.setAttribute('aria-label', on ? 'close panel' : 'expand panel'); }
+    if(on){ var body=document.getElementById('hudbody'); if(body) body.style.overflow='hidden'; }
+    else { var body2=document.getElementById('hudbody'); if(body2) body2.style.overflow=''; }
+  }
+  function wire(p){
+    if(p.querySelector('.zoombtn')) return;
+    var b=document.createElement('button');
+    b.type='button'; b.className='zoombtn'; b.textContent='⤢'; b.title='expand'; b.setAttribute('aria-label','expand panel');
+    b.addEventListener('click',function(e){ e.stopPropagation(); toggle(p,b); });
+    p.appendChild(b);
+    var t=p.querySelector('.panel-title');
+    if(t) t.addEventListener('click',function(){ toggle(p,b); });
+  }
+  var list = sim.querySelectorAll(':scope > .panel, :scope > .colstack > .panel');
+  for(var i=0;i<list.length;i++) wire(list[i]);
+  window.addEventListener('keydown',function(e){
+    if(e.key!=='Escape') return;
+    var z=document.querySelector('#fcfs-sim .panel.zoomed');
+    if(!z) return;
+    e.preventDefault(); e.stopPropagation();
+    toggle(z, z.querySelector('.zoombtn'));
+  }, true);
 })();
 </script>
 </body>
