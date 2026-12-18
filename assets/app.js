@@ -219,6 +219,10 @@
     { t: 'توزيع الذاكرة', s: 'allocation', sec: 'allocation', k: 'ذاكرة توزيع allocation memory' }
   ];
 
+  if (window.matchMedia && window.matchMedia('(max-width:900px)').matches) {
+    input.placeholder = 'Search';
+  }
+
   var sel = -1, shown = [];
 
   function close() {
