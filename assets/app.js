@@ -360,10 +360,10 @@
   var DUR = 420;
 
   function parseNum(text) {
-    var m = String(text).match(/-?\d+(\.\d+)?/);
+    var m = String(text).match(/^([^\d\-+]*)(-?\d+(?:\.\d+)?)([\s\S]*)$/);
     if (!m) return null;
-    var dec = m[1] ? m[1].length - 1 : 0;
-    return { v: parseFloat(m[0]), dec: dec, pct: /%/.test(text) };
+    var dec = m[2].indexOf('.') >= 0 ? m[2].split('.')[1].length : 0;
+    return { v: parseFloat(m[2]), dec: dec, pre: m[1], post: m[3] };
   }
 
   function runCounters(box) {
@@ -381,9 +381,9 @@
         var k = Math.min(1, (now - t0) / DUR);
         var e = 1 - Math.pow(1 - k, 3);
         var v = from + (target.v - from) * e;
-        b.textContent = v.toFixed(target.dec) + (target.pct ? '%' : '');
+        b.textContent = target.pre + v.toFixed(target.dec) + target.post;
         if (k < 1) requestAnimationFrame(step);
-        else b.textContent = target.v.toFixed(target.dec) + (target.pct ? '%' : '');
+        else b.textContent = target.pre + target.v.toFixed(target.dec) + target.post;
       })(t0);
     });
     box.__prev = prev;
