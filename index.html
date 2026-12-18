@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/holo.css?v=1797604200">
+<link rel="stylesheet" href="assets/holo.css?v=1797605400">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -30,14 +30,14 @@
 <path d="M12.4 7V3.4M16 7V3.4M19.6 7V3.4M12.4 25v3.6M16 25v3.6M19.6 25v3.6" stroke="#9fe3ff" stroke-width="1.2" stroke-linecap="round"/>
 </svg>Operating Systems</a>
   <div class="navlinks">
-    <a href="#" data-open="metrics">Metrics</a>
-    <a href="#" data-open="scheduling">Scheduling</a>
-    <a href="#" data-open="deadlock">Deadlock</a>
-    <a href="#" data-open="allocation">Allocation</a>
-    <a href="#" data-open="paging">Paging</a>
-    <a href="#" data-open="replacement">Replacement</a>
+    <a href="#" data-open="scheduling" data-anchor="fcfs-what">Overview</a>
+    <a href="#" data-open="scheduling" data-anchor="fcfs-how">How it runs</a>
+    <a href="#" data-open="scheduling" data-anchor="fcfs-sim">Simulator</a>
+    <a href="#" data-open="scheduling" data-anchor="fcfs-metrics">Metrics</a>
+    <a href="#" data-open="scheduling" data-anchor="fcfs-code">Code</a>
+    <a href="#" data-open="scheduling" data-anchor="fcfs-pros">Pros &amp; cons</a>
   </div>
-  <div class="hsearch"><svg class="si" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="width:14px;height:14px;max-width:14px;max-height:14px"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="holoSearch" placeholder="Search algorithms…" autocomplete="off"></div>
+  <div class="hsearch"><svg class="si" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="width:14px;height:14px;max-width:14px;max-height:14px"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="holoSearch" placeholder="Search FCFS…" autocomplete="off"></div>
   <div class="wbtns"><b title="minimize">−</b><b title="maximize">▢</b><b class="cl" title="close">✕</b></div>
 </nav>
 <div class="scene" id="scene">
@@ -50,14 +50,14 @@
     <div class="orbit o3 spin"></div>
     <div class="pedestal" aria-hidden="true"><svg class="pedsvg" width="660" height="330" viewBox="0 0 660 330" aria-hidden="true" style="width:660px;height:330px;max-width:660px;max-height:330px;display:block"><defs><radialGradient id="cylTop" cx="50%" cy="26%" r="72%"><stop offset="0" stop-color="#a9dcff"/><stop offset="34%" stop-color="#3d7ecf"/><stop offset="74%" stop-color="#15325f"/><stop offset="100%" stop-color="#0a1830"/></radialGradient><linearGradient id="cylSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8bf0"/><stop offset="55%" stop-color="#1b4a9a"/><stop offset="1" stop-color="#081428"/></linearGradient><linearGradient id="cylBot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123055"/><stop offset="1" stop-color="#050c1a"/></linearGradient><radialGradient id="pedCore" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffffff"/><stop offset="34%" stop-color="#9fe6ff"/><stop offset="70%" stop-color="#4fa8ff" stop-opacity=".55"/><stop offset="100%" stop-color="#4fa8ff" stop-opacity="0"/></radialGradient><radialGradient id="pedHalo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#5fc8ff" stop-opacity=".55"/><stop offset="100%" stop-color="#5fc8ff" stop-opacity="0"/></radialGradient><filter id="pedBlur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="12"/></filter></defs><ellipse cx="330" cy="248" rx="250" ry="66" fill="url(#pedHalo)" filter="url(#pedBlur)"/><ellipse cx="330" cy="228" rx="198" ry="79.2" fill="url(#cylBot)"/><rect x="132" y="212" width="396" height="16" fill="url(#cylSide)"/><ellipse cx="330" cy="212" rx="198" ry="79.2" fill="url(#cylTop)" stroke="#a9e6ff" stroke-width="1.1"/><ellipse cx="330" cy="196" rx="170" ry="68.0" fill="url(#cylBot)"/><rect x="160" y="182" width="340" height="14" fill="url(#cylSide)"/><ellipse cx="330" cy="182" rx="170" ry="68.0" fill="url(#cylTop)" stroke="#a9e6ff" stroke-width="1.1"/><ellipse cx="330" cy="168" rx="142" ry="56.800000000000004" fill="url(#cylBot)"/><rect x="188" y="156" width="284" height="12" fill="url(#cylSide)"/><ellipse cx="330" cy="156" rx="142" ry="56.800000000000004" fill="url(#cylTop)" stroke="#a9e6ff" stroke-width="1.1"/><ellipse cx="330" cy="145" rx="114" ry="45.6" fill="url(#cylBot)"/><rect x="216" y="134" width="228" height="11" fill="url(#cylSide)"/><ellipse cx="330" cy="134" rx="114" ry="45.6" fill="url(#cylTop)" stroke="#a9e6ff" stroke-width="1.1"/><ellipse cx="330" cy="130" rx="92" ry="35" fill="url(#pedCore)" opacity=".7"/><g class="pedticks"><path d="M444.0 134.0 L451.0 134.0" stroke="#bfeeff" stroke-width="1.5" opacity="0.95"/><path d="M442.8 140.5 L449.8 140.9" stroke="#bfeeff" stroke-width="0.9" opacity="0.45"/><path d="M439.4 146.8 L446.1 147.7" stroke="#bfeeff" stroke-width="0.9" opacity="0.45"/><path d="M433.7 152.9 L440.1 154.3" stroke="#bfeeff" stroke-width="0.9" opacity="0.45"/><path d="M425.9 158.7 L431.8 160.4" stroke="#bfeeff" stroke-width="1.5" opacity="0.95"/><path d="M416.2 163.9 L421.4 166.0" stroke="#bfeeff" stroke-width="0.9" opacity="0.45"/><path d="M404.7 168.5 L409.2 170.9" stroke="#bfeeff" stroke-width="0.9" opacity="0.45"/><path d="M391.6 172.4 L395.4 175.1" stroke="#bfeeff" stroke-width="0.9" opacity="0.45"/><path d="M377.4 175.5 L380.3 178.4" stroke="#bfeeff" stroke-width="1.5" opacity="0.95"/><path d="M362.1 177.8 L364.1 180.8" stroke="#bfeeff" stroke-width="0.9" opacity="0.45"/><path d="M346.2 179.1 L347.2 182.3" stroke="#bfeeff" stroke-width="0.9" opacity="0.45"/><path d="M330.0 179.6 L330.0 182.8" stroke="#bfeeff" stroke-width="0.9" opacity="0.45"/><path d="M313.8 179.1 L312.8 182.3" stroke="#bfeeff" stroke-width="1.5" opacity="0.95"/><path d="M297.9 177.8 L295.9 180.8" stroke="#bfeeff" stroke-width="0.9" opacity="0.45"/><path d="M282.6 175.5 L279.7 178.4" stroke="#bfeeff" stroke-width="0.9" opacity="0.45"/><path d="M268.4 172.4 L264.6 175.1" stroke="#bfeeff" stroke-width="0.9" opacity="0.45"/><path d="M255.3 168.5 L250.8 170.9" stroke="#bfeeff" stroke-width="1.5" opacity="0.95"/><path d="M243.8 163.9 L238.6 166.0" stroke="#bfeeff" stroke-width="0.9" opacity="0.45"/><path d="M234.1 158.7 L228.2 160.4" stroke="#bfeeff" stroke-width="0.9" opacity="0.45"/><path d="M226.3 152.9 L219.9 154.3" stroke="#bfeeff" stroke-width="0.9" opacity="0.45"/><path d="M220.6 146.8 L213.9 147.7" stroke="#bfeeff" stroke-width="1.5" opacity="0.95"/><path d="M217.2 140.5 L210.2 140.9" stroke="#bfeeff" stroke-width="0.9" opacity="0.45"/><path d="M216.0 134.0 L209.0 134.0" stroke="#bfeeff" stroke-width="0.9" opacity="0.45"/><path d="M217.2 127.5 L210.2 127.1" stroke="#bfeeff" stroke-width="0.9" opacity="0.45"/><path d="M220.6 121.2 L213.9 120.3" stroke="#bfeeff" stroke-width="1.5" opacity="0.95"/><path d="M226.3 115.1 L219.9 113.7" stroke="#bfeeff" stroke-width="0.9" opacity="0.45"/><path d="M234.1 109.3 L228.2 107.6" stroke="#bfeeff" stroke-width="0.9" opacity="0.45"/><path d="M243.8 104.1 L238.6 102.0" stroke="#bfeeff" stroke-width="0.9" opacity="0.45"/><path d="M255.3 99.5 L250.8 97.1" stroke="#bfeeff" stroke-width="1.5" opacity="0.95"/><path d="M268.4 95.6 L264.6 92.9" stroke="#bfeeff" stroke-width="0.9" opacity="0.45"/><path d="M282.6 92.5 L279.7 89.6" stroke="#bfeeff" stroke-width="0.9" opacity="0.45"/><path d="M297.9 90.2 L295.9 87.2" stroke="#bfeeff" stroke-width="0.9" opacity="0.45"/><path d="M313.8 88.9 L312.8 85.7" stroke="#bfeeff" stroke-width="1.5" opacity="0.95"/><path d="M330.0 88.4 L330.0 85.2" stroke="#bfeeff" stroke-width="0.9" opacity="0.45"/><path d="M346.2 88.9 L347.2 85.7" stroke="#bfeeff" stroke-width="0.9" opacity="0.45"/><path d="M362.1 90.2 L364.1 87.2" stroke="#bfeeff" stroke-width="0.9" opacity="0.45"/><path d="M377.4 92.5 L380.3 89.6" stroke="#bfeeff" stroke-width="1.5" opacity="0.95"/><path d="M391.6 95.6 L395.4 92.9" stroke="#bfeeff" stroke-width="0.9" opacity="0.45"/><path d="M404.7 99.5 L409.2 97.1" stroke="#bfeeff" stroke-width="0.9" opacity="0.45"/><path d="M416.2 104.1 L421.4 102.0" stroke="#bfeeff" stroke-width="0.9" opacity="0.45"/><path d="M425.9 109.3 L431.8 107.6" stroke="#bfeeff" stroke-width="1.5" opacity="0.95"/><path d="M433.7 115.1 L440.1 113.7" stroke="#bfeeff" stroke-width="0.9" opacity="0.45"/><path d="M439.4 121.2 L446.1 120.3" stroke="#bfeeff" stroke-width="0.9" opacity="0.45"/><path d="M442.8 127.5 L449.8 127.1" stroke="#bfeeff" stroke-width="0.9" opacity="0.45"/></g><ellipse cx="330" cy="134" rx="114" ry="46" fill="none" stroke="#dff6ff" stroke-width="1.5" opacity=".85"/></svg></div>
     <div class="ped-label">Manage · Schedule · Optimize</div>
-    <div class="holo-title"><h1>Operating<br>Systems</h1><div class="sub">18 algorithms · runnable</div></div>
+    <div class="holo-title"><h1>Operating<br>Systems</h1><div class="sub">first come, first served · runnable</div></div>
     <div class="panelgrid" id="panelGrid">
-      <div class="panel3d" data-sec="metrics" style="transform:translate3d(-455px,0px,70px) rotateY(13deg)"><img class="pimg" src="assets/img/metrics.webp" alt="" loading="lazy" width="720" height="440"><span class="pnum">01</span><div class="phead"><h3>Metrics</h3><span class="pico"><svg class="i3d" viewBox="9 9 46 46" aria-hidden="true"><g opacity=".9"><polygon points="32,37 58,50 32,63 6,50" fill="url(#isoLeft)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="6,50 32,63 32,65.4 6,52.4" fill="url(#isoLeft)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="32,63 58,50 58,52.4 32,65.4" fill="url(#isoRight)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/></g><g opacity="1"><polygon points="20,24.799999999999997 25.2,27.4 20,30.0 14.8,27.4" fill="url(#isoTop)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="14.8,27.4 20,30.0 20,40.0 14.8,37.4" fill="url(#isoLeft)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="20,30.0 25.2,27.4 25.2,37.4 20,40.0" fill="url(#isoRight)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/></g><polygon points="20,24.799999999999997 25.2,27.4 20,30.0 14.8,27.4" fill="url(#isoNeon)" stroke="#d9f7ff" stroke-width=".6" stroke-linejoin="round"/><g opacity="1"><polygon points="30,18.799999999999997 35.2,21.4 30,24.0 24.8,21.4" fill="url(#isoTop)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="24.8,21.4 30,24.0 30,40.0 24.8,37.4" fill="url(#isoLeft)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="30,24.0 35.2,21.4 35.2,37.4 30,40.0" fill="url(#isoRight)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/></g><polygon points="30,18.799999999999997 35.2,21.4 30,24.0 24.8,21.4" fill="url(#isoNeon)" stroke="#d9f7ff" stroke-width=".6" stroke-linejoin="round"/><g opacity="1"><polygon points="40,11.799999999999999 45.2,14.399999999999999 40,17.0 34.8,14.399999999999999" fill="url(#isoTop)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="34.8,14.399999999999999 40,17.0 40,40.0 34.8,37.4" fill="url(#isoLeft)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="40,17.0 45.2,14.399999999999999 45.2,37.4 40,40.0" fill="url(#isoRight)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/></g><polygon points="40,11.799999999999999 45.2,14.399999999999999 40,17.0 34.8,14.399999999999999" fill="url(#isoNeon)" stroke="#d9f7ff" stroke-width=".6" stroke-linejoin="round"/></svg></span></div><ul><li>Turnaround</li><li>Waiting time</li><li>Throughput</li><li>CPU utilisation</li></ul></div>
-      <div class="panel3d" data-sec="scheduling" style="transform:translate3d(-462px,198px,20px) rotateY(14deg)"><img class="pimg" src="assets/img/scheduling.webp" alt="" loading="lazy" width="720" height="440"><span class="pnum">02</span><div class="phead"><h3>CPU Scheduling</h3><span class="pico"><svg class="i3d" viewBox="9 9 46 46" aria-hidden="true"><path d="M19.4 32.2 l-4.6 2.3" stroke="#9fe3ff" stroke-width="1.5" stroke-linecap="round"/><path d="M36.4 36.3 l4.6 -2.3" stroke="#9fe3ff" stroke-width="1.5" stroke-linecap="round"/><path d="M23.5 34.2 l-4.6 2.3" stroke="#9fe3ff" stroke-width="1.5" stroke-linecap="round"/><path d="M40.5 34.2 l4.6 -2.3" stroke="#9fe3ff" stroke-width="1.5" stroke-linecap="round"/><path d="M27.6 36.3 l-4.6 2.3" stroke="#9fe3ff" stroke-width="1.5" stroke-linecap="round"/><path d="M44.6 32.2 l4.6 -2.3" stroke="#9fe3ff" stroke-width="1.5" stroke-linecap="round"/><g opacity="1"><polygon points="32,21.5 49,30 32,38.5 15,30" fill="url(#isoTop)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="15,30 32,38.5 32,43.5 15,35" fill="url(#isoLeft)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="32,38.5 49,30 49,35 32,43.5" fill="url(#isoRight)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/></g><polygon points="32,25.099999999999998 40.6,29.4 32,33.699999999999996 23.4,29.4" fill="url(#isoViolet)" stroke="#e2d8ff" stroke-width=".7" stroke-linejoin="round"/><polygon points="32,27.299999999999997 36.2,29.4 32,31.5 27.8,29.4" fill="#0a1a34" stroke="#9fe3ff" stroke-width=".7" stroke-linejoin="round"/></svg></span></div><ul><li>FCFS · SJF · SRTF</li><li>Round Robin</li><li>Priority (P / NP)</li><li>Priority + RR</li></ul></div>
-      <div class="panel3d" data-sec="deadlock" style="transform:translate3d(-448px,396px,-30px) rotateY(12deg)"><img class="pimg" src="assets/img/deadlock.webp" alt="" loading="lazy" width="720" height="440"><span class="pnum">03</span><div class="phead"><h3>Deadlock</h3><span class="pico"><svg class="i3d" viewBox="9 9 46 46" aria-hidden="true"><path d="M23.5 34 V25 a8.5 8.5 0 0 1 17 0 V34" fill="none" stroke="#8fd8ff" stroke-width="3.6" stroke-linecap="round" opacity=".55"/><path d="M23.5 34 V25 a8.5 8.5 0 0 1 17 0 V34" fill="none" stroke="#e6f8ff" stroke-width="1.3" stroke-linecap="round"/><g opacity="1"><polygon points="32,31.2 43.5,37 32,42.8 20.5,37" fill="url(#isoTop)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="20.5,37 32,42.8 32,52.8 20.5,47" fill="url(#isoLeft)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="32,42.8 43.5,37 43.5,47 32,52.8" fill="url(#isoRight)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/></g><polygon points="32,30.599999999999998 43.5,36.4 32,42.199999999999996 20.5,36.4" fill="url(#isoTop)" stroke="#dff6ff" stroke-width=".8" stroke-linejoin="round"/><ellipse cx="32" cy="41" rx="2.4" ry="3.2" fill="#081527" stroke="#9fe3ff" stroke-width=".9"/><path d="M32 43.6 v4" stroke="#9fe3ff" stroke-width="1.4" stroke-linecap="round"/></svg></span></div><ul><li>Banker's safety</li><li>Request algorithm</li><li>RAG · wait-for</li><li>Detection</li></ul></div>
-      <div class="panel3d" data-sec="allocation" style="transform:translate3d(455px,0px,70px) rotateY(-13deg)"><img class="pimg" src="assets/img/allocation.webp" alt="" loading="lazy" width="720" height="440"><span class="pnum">04</span><div class="phead"><h3>Allocation</h3><span class="pico"><svg class="i3d" viewBox="9 9 46 46" aria-hidden="true"><g opacity="1"><polygon points="32,21.5 53,32 32,42.5 11,32" fill="url(#isoTop)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="11,32 32,42.5 32,47.1 11,36.6" fill="url(#isoLeft)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="32,42.5 53,32 53,36.6 32,47.1" fill="url(#isoRight)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/></g><polygon points="23.5,29.0 27.9,31.2 23.5,33.4 19.1,31.2" fill="url(#isoViolet)" stroke="#e6dcff" stroke-width=".7" stroke-linejoin="round"/><polygon points="32,29.0 36.4,31.2 32,33.4 27.6,31.2" fill="url(#isoViolet)" stroke="#e6dcff" stroke-width=".7" stroke-linejoin="round"/><polygon points="40.5,29.0 44.9,31.2 40.5,33.4 36.1,31.2" fill="url(#isoViolet)" stroke="#e6dcff" stroke-width=".7" stroke-linejoin="round"/><path d="M14.0 35.4 l0 2.6" stroke="url(#isoGold)" stroke-width="1.3" stroke-linecap="round"/><path d="M18.4 36.0 l0 2.6" stroke="url(#isoGold)" stroke-width="1.3" stroke-linecap="round"/><path d="M22.8 36.6 l0 2.6" stroke="url(#isoGold)" stroke-width="1.3" stroke-linecap="round"/><path d="M27.2 37.2 l0 2.6" stroke="url(#isoGold)" stroke-width="1.3" stroke-linecap="round"/></svg></span></div><ul><li>First-fit</li><li>Best-fit</li><li>Worst-fit</li><li>Fragmentation</li></ul></div>
-      <div class="panel3d" data-sec="paging" style="transform:translate3d(462px,198px,20px) rotateY(-14deg)"><img class="pimg" src="assets/img/paging.webp" alt="" loading="lazy" width="720" height="440"><span class="pnum">05</span><div class="phead"><h3>Paging</h3><span class="pico"><svg class="i3d" viewBox="9 9 46 46" aria-hidden="true"><g opacity=".55" transform="translate(3,5)"><g opacity="1"><polygon points="32,22.5 47,30 32,37.5 17,30" fill="url(#isoLeft)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="17,30 32,37.5 32,39.1 17,31.6" fill="url(#isoLeft)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="32,37.5 47,30 47,31.6 32,39.1" fill="url(#isoLeft)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/></g></g><g opacity="1"><polygon points="32,20.5 47,28 32,35.5 17,28" fill="url(#isoTop)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="17,28 32,35.5 32,37.3 17,29.8" fill="url(#isoLeft)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="32,35.5 47,28 47,29.8 32,37.3" fill="url(#isoRight)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/></g><polygon points="26,25.05 27.9,26.0 26,26.95 24.1,26.0" fill="url(#isoNeon)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="32,25.05 33.9,26.0 32,26.95 30.1,26.0" fill="url(#isoNeon)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="38,25.05 39.9,26.0 38,26.95 36.1,26.0" fill="url(#isoNeon)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="26,28.25 27.9,29.2 26,30.15 24.1,29.2" fill="url(#isoNeon)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="32,28.25 33.9,29.2 32,30.15 30.1,29.2" fill="url(#isoNeon)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="38,28.25 39.9,29.2 38,30.15 36.1,29.2" fill="url(#isoNeon)" stroke="none" stroke-width="0" stroke-linejoin="round"/><path d="M40 40 l6 -3" stroke="#9fe3ff" stroke-width="1.6" stroke-linecap="round"/><path d="M43.4 34.4 l3.4 -1.2 -0.6 3.6" fill="none" stroke="#9fe3ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><ul><li>Address translation</li><li>Bit widths</li><li>Segmentation</li><li>Limit check</li></ul></div>
-      <div class="panel3d" data-sec="replacement" style="transform:translate3d(448px,396px,-30px) rotateY(-12deg)"><img class="pimg" src="assets/img/replacement.webp" alt="" loading="lazy" width="720" height="440"><span class="pnum">06</span><div class="phead"><h3>Page Replacement</h3><span class="pico"><svg class="i3d" viewBox="9 9 46 46" aria-hidden="true"><g opacity="1"><polygon points="32,21 50,30 32,39 14,30" fill="url(#isoTop)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="14,30 32,39 32,46.5 14,37.5" fill="url(#isoLeft)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="32,39 50,30 50,37.5 32,46.5" fill="url(#isoRight)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/></g><polygon points="32,20.4 50,29.4 32,38.4 14,29.4" fill="url(#isoTop)" stroke="#dff6ff" stroke-width=".8" stroke-linejoin="round"/><ellipse cx="32" cy="29.4" rx="12" ry="6" fill="none" stroke="#bfe9ff" stroke-width="1.5" opacity=".85"/><ellipse cx="32" cy="29.4" rx="4.6" ry="2.3" fill="url(#isoViolet)" stroke="#e6dcff" stroke-width=".8"/><path d="M32 29.4 L43.4 25" stroke="#a8e6ff" stroke-width="1.7" stroke-linecap="round"/><circle cx="43.4" cy="25" r="1.5" fill="#dff6ff"/></svg></span></div><ul><li>FIFO · Optimal</li><li>LRU</li><li>Belady's anomaly</li><li>Fault curve</li></ul></div>
+      <div class="panel3d" data-sec="scheduling" data-anchor="fcfs-what" style="transform:translate3d(-455px,0px,70px) rotateY(13deg)"><img class="pimg" src="assets/img/metrics.webp" alt="" loading="lazy" width="720" height="440"><span class="pnum">01</span><div class="phead"><h3>First come, first served</h3><span class="pico"><svg class="i3d" viewBox="9 9 46 46" aria-hidden="true"><g opacity=".9"><polygon points="32,37 58,50 32,63 6,50" fill="url(#isoLeft)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="6,50 32,63 32,65.4 6,52.4" fill="url(#isoLeft)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="32,63 58,50 58,52.4 32,65.4" fill="url(#isoRight)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/></g><g opacity="1"><polygon points="20,24.799999999999997 25.2,27.4 20,30.0 14.8,27.4" fill="url(#isoTop)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="14.8,27.4 20,30.0 20,40.0 14.8,37.4" fill="url(#isoLeft)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="20,30.0 25.2,27.4 25.2,37.4 20,40.0" fill="url(#isoRight)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/></g><polygon points="20,24.799999999999997 25.2,27.4 20,30.0 14.8,27.4" fill="url(#isoNeon)" stroke="#d9f7ff" stroke-width=".6" stroke-linejoin="round"/><g opacity="1"><polygon points="30,18.799999999999997 35.2,21.4 30,24.0 24.8,21.4" fill="url(#isoTop)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="24.8,21.4 30,24.0 30,40.0 24.8,37.4" fill="url(#isoLeft)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="30,24.0 35.2,21.4 35.2,37.4 30,40.0" fill="url(#isoRight)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/></g><polygon points="30,18.799999999999997 35.2,21.4 30,24.0 24.8,21.4" fill="url(#isoNeon)" stroke="#d9f7ff" stroke-width=".6" stroke-linejoin="round"/><g opacity="1"><polygon points="40,11.799999999999999 45.2,14.399999999999999 40,17.0 34.8,14.399999999999999" fill="url(#isoTop)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="34.8,14.399999999999999 40,17.0 40,40.0 34.8,37.4" fill="url(#isoLeft)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="40,17.0 45.2,14.399999999999999 45.2,37.4 40,40.0" fill="url(#isoRight)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/></g><polygon points="40,11.799999999999999 45.2,14.399999999999999 40,17.0 34.8,14.399999999999999" fill="url(#isoNeon)" stroke="#d9f7ff" stroke-width=".6" stroke-linejoin="round"/></svg></span></div><ul><li>FIFO ready queue</li><li>Non-preemptive</li><li>Arrival order decides</li><li>Convoy effect</li></ul></div>
+      <div class="panel3d" data-sec="scheduling" data-anchor="fcfs-how" style="transform:translate3d(-462px,198px,20px) rotateY(14deg)"><img class="pimg" src="assets/img/scheduling.webp" alt="" loading="lazy" width="720" height="440"><span class="pnum">02</span><div class="phead"><h3>How it runs</h3><span class="pico"><svg class="i3d" viewBox="9 9 46 46" aria-hidden="true"><path d="M19.4 32.2 l-4.6 2.3" stroke="#9fe3ff" stroke-width="1.5" stroke-linecap="round"/><path d="M36.4 36.3 l4.6 -2.3" stroke="#9fe3ff" stroke-width="1.5" stroke-linecap="round"/><path d="M23.5 34.2 l-4.6 2.3" stroke="#9fe3ff" stroke-width="1.5" stroke-linecap="round"/><path d="M40.5 34.2 l4.6 -2.3" stroke="#9fe3ff" stroke-width="1.5" stroke-linecap="round"/><path d="M27.6 36.3 l-4.6 2.3" stroke="#9fe3ff" stroke-width="1.5" stroke-linecap="round"/><path d="M44.6 32.2 l4.6 -2.3" stroke="#9fe3ff" stroke-width="1.5" stroke-linecap="round"/><g opacity="1"><polygon points="32,21.5 49,30 32,38.5 15,30" fill="url(#isoTop)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="15,30 32,38.5 32,43.5 15,35" fill="url(#isoLeft)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="32,38.5 49,30 49,35 32,43.5" fill="url(#isoRight)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/></g><polygon points="32,25.099999999999998 40.6,29.4 32,33.699999999999996 23.4,29.4" fill="url(#isoViolet)" stroke="#e2d8ff" stroke-width=".7" stroke-linejoin="round"/><polygon points="32,27.299999999999997 36.2,29.4 32,31.5 27.8,29.4" fill="#0a1a34" stroke="#9fe3ff" stroke-width=".7" stroke-linejoin="round"/></svg></span></div><ul><li>Take the head of the queue</li><li>Run it to completion</li><li>Clock jumps by burst time</li><li>Then take the next one</li></ul></div>
+      <div class="panel3d" data-sec="scheduling" data-anchor="fcfs-metrics" style="transform:translate3d(-448px,396px,-30px) rotateY(12deg)"><img class="pimg" src="assets/img/deadlock.webp" alt="" loading="lazy" width="720" height="440"><span class="pnum">03</span><div class="phead"><h3>Metrics</h3><span class="pico"><svg class="i3d" viewBox="9 9 46 46" aria-hidden="true"><path d="M23.5 34 V25 a8.5 8.5 0 0 1 17 0 V34" fill="none" stroke="#8fd8ff" stroke-width="3.6" stroke-linecap="round" opacity=".55"/><path d="M23.5 34 V25 a8.5 8.5 0 0 1 17 0 V34" fill="none" stroke="#e6f8ff" stroke-width="1.3" stroke-linecap="round"/><g opacity="1"><polygon points="32,31.2 43.5,37 32,42.8 20.5,37" fill="url(#isoTop)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="20.5,37 32,42.8 32,52.8 20.5,47" fill="url(#isoLeft)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="32,42.8 43.5,37 43.5,47 32,52.8" fill="url(#isoRight)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/></g><polygon points="32,30.599999999999998 43.5,36.4 32,42.199999999999996 20.5,36.4" fill="url(#isoTop)" stroke="#dff6ff" stroke-width=".8" stroke-linejoin="round"/><ellipse cx="32" cy="41" rx="2.4" ry="3.2" fill="#081527" stroke="#9fe3ff" stroke-width=".9"/><path d="M32 43.6 v4" stroke="#9fe3ff" stroke-width="1.4" stroke-linecap="round"/></svg></span></div><ul><li>Waiting time</li><li>Turnaround time</li><li>Response time</li><li>Averages</li></ul></div>
+      <div class="panel3d" data-sec="scheduling" data-anchor="fcfs-code" style="transform:translate3d(455px,0px,70px) rotateY(-13deg)"><img class="pimg" src="assets/img/allocation.webp" alt="" loading="lazy" width="720" height="440"><span class="pnum">04</span><div class="phead"><h3>The algorithm</h3><span class="pico"><svg class="i3d" viewBox="9 9 46 46" aria-hidden="true"><g opacity="1"><polygon points="32,21.5 53,32 32,42.5 11,32" fill="url(#isoTop)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="11,32 32,42.5 32,47.1 11,36.6" fill="url(#isoLeft)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="32,42.5 53,32 53,36.6 32,47.1" fill="url(#isoRight)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/></g><polygon points="23.5,29.0 27.9,31.2 23.5,33.4 19.1,31.2" fill="url(#isoViolet)" stroke="#e6dcff" stroke-width=".7" stroke-linejoin="round"/><polygon points="32,29.0 36.4,31.2 32,33.4 27.6,31.2" fill="url(#isoViolet)" stroke="#e6dcff" stroke-width=".7" stroke-linejoin="round"/><polygon points="40.5,29.0 44.9,31.2 40.5,33.4 36.1,31.2" fill="url(#isoViolet)" stroke="#e6dcff" stroke-width=".7" stroke-linejoin="round"/><path d="M14.0 35.4 l0 2.6" stroke="url(#isoGold)" stroke-width="1.3" stroke-linecap="round"/><path d="M18.4 36.0 l0 2.6" stroke="url(#isoGold)" stroke-width="1.3" stroke-linecap="round"/><path d="M22.8 36.6 l0 2.6" stroke="url(#isoGold)" stroke-width="1.3" stroke-linecap="round"/><path d="M27.2 37.2 l0 2.6" stroke="url(#isoGold)" stroke-width="1.3" stroke-linecap="round"/></svg></span></div><ul><li>Source in the panel</li><li>Runs on your input</li><li>Same engine as the GUI</li><li>Output side by side</li></ul></div>
+      <div class="panel3d" data-sec="scheduling" data-anchor="fcfs-example" style="transform:translate3d(462px,198px,20px) rotateY(-14deg)"><img class="pimg" src="assets/img/paging.webp" alt="" loading="lazy" width="720" height="440"><span class="pnum">05</span><div class="phead"><h3>Worked example</h3><span class="pico"><svg class="i3d" viewBox="9 9 46 46" aria-hidden="true"><g opacity=".55" transform="translate(3,5)"><g opacity="1"><polygon points="32,22.5 47,30 32,37.5 17,30" fill="url(#isoLeft)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="17,30 32,37.5 32,39.1 17,31.6" fill="url(#isoLeft)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="32,37.5 47,30 47,31.6 32,39.1" fill="url(#isoLeft)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/></g></g><g opacity="1"><polygon points="32,20.5 47,28 32,35.5 17,28" fill="url(#isoTop)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="17,28 32,35.5 32,37.3 17,29.8" fill="url(#isoLeft)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="32,35.5 47,28 47,29.8 32,37.3" fill="url(#isoRight)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/></g><polygon points="26,25.05 27.9,26.0 26,26.95 24.1,26.0" fill="url(#isoNeon)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="32,25.05 33.9,26.0 32,26.95 30.1,26.0" fill="url(#isoNeon)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="38,25.05 39.9,26.0 38,26.95 36.1,26.0" fill="url(#isoNeon)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="26,28.25 27.9,29.2 26,30.15 24.1,29.2" fill="url(#isoNeon)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="32,28.25 33.9,29.2 32,30.15 30.1,29.2" fill="url(#isoNeon)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="38,28.25 39.9,29.2 38,30.15 36.1,29.2" fill="url(#isoNeon)" stroke="none" stroke-width="0" stroke-linejoin="round"/><path d="M40 40 l6 -3" stroke="#9fe3ff" stroke-width="1.6" stroke-linecap="round"/><path d="M43.4 34.4 l3.4 -1.2 -0.6 3.6" fill="none" stroke="#9fe3ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><ul><li>P1 24 · P2 3 · P3 3</li><li>Order P1 → P2 → P3</li><li>Avg wait 17</li><li>Avg turnaround 27</li></ul></div>
+      <div class="panel3d" data-sec="scheduling" data-anchor="fcfs-pros" style="transform:translate3d(448px,396px,-30px) rotateY(-12deg)"><img class="pimg" src="assets/img/replacement.webp" alt="" loading="lazy" width="720" height="440"><span class="pnum">06</span><div class="phead"><h3>Pros &amp; cons</h3><span class="pico"><svg class="i3d" viewBox="9 9 46 46" aria-hidden="true"><g opacity="1"><polygon points="32,21 50,30 32,39 14,30" fill="url(#isoTop)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="14,30 32,39 32,46.5 14,37.5" fill="url(#isoLeft)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/><polygon points="32,39 50,30 50,37.5 32,46.5" fill="url(#isoRight)" stroke="#b6ecff" stroke-width="0.9" stroke-linejoin="round"/></g><polygon points="32,20.4 50,29.4 32,38.4 14,29.4" fill="url(#isoTop)" stroke="#dff6ff" stroke-width=".8" stroke-linejoin="round"/><ellipse cx="32" cy="29.4" rx="12" ry="6" fill="none" stroke="#bfe9ff" stroke-width="1.5" opacity=".85"/><ellipse cx="32" cy="29.4" rx="4.6" ry="2.3" fill="url(#isoViolet)" stroke="#e6dcff" stroke-width=".8"/><path d="M32 29.4 L43.4 25" stroke="#a8e6ff" stroke-width="1.7" stroke-linecap="round"/><circle cx="43.4" cy="25" r="1.5" fill="#dff6ff"/></svg></span></div><ul><li>Simple and fair</li><li>No starvation</li><li>Long jobs block the CPU</li><li>Poor average wait</li></ul></div>
     
     </div>
   </div>
@@ -94,11 +94,11 @@
   <div class="hero-grid"></div>
   <div class="hero-inner">
     <div class="eyebrow">Operating Systems · Project</div>
-    <h1 class="hero-title">Every algorithm<br><em>runs here.</em></h1>
-    <p class="hero-sub">Eighteen algorithms from the operating-systems course — CPU scheduling, deadlock handling, contiguous allocation, paging and page replacement — rebuilt as live simulations you can drive one time unit at a time.</p>
+    <h1 class="hero-title">First come,<br><em>first served.</em></h1>
+    <p class="hero-sub">One CPU-scheduling policy, built end to end: the rule, the ready queue, the Gantt chart, the waiting and turnaround time of every process, and the source code that computes them — running live on the numbers you type in.</p>
     <div class="hero-meta">
-      <span class="chip"><b>18</b> algorithms</span>
-      <span class="chip"><b>6</b> chapters</span>
+      <span class="chip"><b>1</b> algorithm</span>
+      <span class="chip"><b>1</b> policy</span>
       <span class="chip"><b>0</b> dependencies</span>
       <span class="chip">runs in the browser</span>
     </div>
@@ -202,23 +202,29 @@
     </div>
     <p class="sec-lede reveal">Seven policies over the same process set. The engine is one model — a ready queue, a clock and a dispatch rule — so the difference you see between two runs is the difference between the algorithms, not between two pieces of code.</p>
 
-    <div class="panel reveal" style="margin-top:34px">
-      <p class="panel-title"><b>policy</b> · choose the dispatch rule</p>
-      <div class="pill-row" id="algoPills"></div>
-      <p class="muted" id="algoNote" style="margin:14px 0 0;min-height:44px"></p>
+<div class="panel" style="display:none"><div class="pill-row" id="algoPills"></div><p class="muted" id="algoNote"></p></div>
+    <div class="panel reveal" id="fcfs-what" style="margin-top:30px">
+      <p class="panel-title"><b>what it is</b> · the whole rule in one line</p>
+      <p class="muted" style="margin:0 0 14px;line-height:1.65">Every process that becomes ready joins a single FIFO queue. The scheduler always takes the process at the head, gives it the CPU, and lets it run until it finishes — it never interrupts a running process. Arrival time decides everything; burst length decides only how long the CPU is held.</p>
+      <div class="grid-3" style="gap:14px">
+        <div><p class="panel-title" style="margin-bottom:6px"><b>non-preemptive</b></p><p class="muted" style="margin:0">Once dispatched, a process keeps the CPU until it terminates.</p></div>
+        <div><p class="panel-title" style="margin-bottom:6px"><b>FIFO order</b></p><p class="muted" style="margin:0">Ties in arrival time are broken by input order, so the run is reproducible.</p></div>
+        <div><p class="panel-title" style="margin-bottom:6px"><b>convoy effect</b></p><p class="muted" style="margin:0">One long job at the head makes every short job behind it wait.</p></div>
+      </div>
     </div>
 
-    <div class="grid-2 reveal" style="margin-top:18px;align-items:start">
+        <div class="grid-3 reveal" style="margin-top:18px;align-items:start" id="fcfs-sim">
       <div class="panel">
-        <p class="panel-title"><b>process set</b> · arrival / burst / priority</p>
+        <p class="panel-title"><b>process set</b> · arrival / burst</p>
         <div class="matrix" id="procTable"></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
-          <button class="btn sm" data-proc-add>+ process</button>
-          <button class="btn sm ghost" data-proc-clear>clear</button>
-          <select id="preset" style="max-width:230px;margin-left:auto"></select>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:flex-end">
+          <label class="fld" style="max-width:132px">processes<input type="number" id="procCount" min="1" max="12" value="3"></label>
+          <button class="btn sm" data-proc-add>+ add</button>
+          <button class="btn sm ghost" data-proc-clear>reset</button>
+          <select id="preset" style="display:none"></select>
         </div>
         <div class="grid-2" style="margin-top:16px;gap:12px">
-          <label class="fld">time quantum<input type="number" id="quantum" value="20" min="1" max="99"></label>
+          <label class="fld" style="display:none">time quantum<input type="number" id="quantum" value="20" min="1" max="99"></label>
           <label class="fld">playback speed<input type="number" id="speed" value="6" min="1" max="30"></label>
         </div>
       </div>
@@ -237,6 +243,17 @@
           <button class="btn ghost" id="resetBtn">reset</button>
           <span class="muted" id="clockOut" style="margin-left:auto;font-family:var(--mono)">t = 0</span>
         </div>
+      </div>
+
+      <div class="panel codecol" id="fcfs-code">
+        <p class="panel-title"><b>algorithm</b> · the code that runs</p>
+        <div class="codebox"><pre id="codeSrc" aria-label="FCFS source code"></pre></div>
+        <div style="display:flex;gap:8px;align-items:center;margin-top:10px">
+          <button class="btn primary sm" id="codeRun">▶ run</button>
+          <span class="muted" id="codeStatus" style="font-family:var(--mono);font-size:10px">ready</span>
+        </div>
+        <p class="panel-title" style="margin:12px 0 6px"><b>output</b></p>
+        <div class="outbox"><pre id="codeOut">press run to execute the code on the process set</pre></div>
       </div>
     </div>
 
@@ -602,7 +619,8 @@
   function markNav(id){
     document.querySelectorAll('.navlinks a').forEach(function(a){ a.classList.toggle('on', a.dataset.open === id); });
   }
-  function open(id){
+  function open(id, anchor){
+    if (id !== 'scheduling') return;
     var sec = document.getElementById(id);
     if (!sec) return;
     if (current) close(true);
@@ -615,6 +633,13 @@
     current = id;
     markNav(id);
     document.querySelectorAll('.panel3d').forEach(function(p){p.classList.toggle('dim', p.dataset.sec !== id);});
+    if (anchor) setTimeout(function(){
+      var a = document.getElementById(anchor);
+      if (!a) return;
+      var r = a.getBoundingClientRect(), hr = hudbody.getBoundingClientRect();
+      hudbody.scrollTop += r.top - hr.top - 12;
+    }, 30);
+    else hudbody.scrollTop = 0;
   }
   function close(silent){
     if (!current) return;
@@ -626,10 +651,10 @@
     document.querySelectorAll('.panel3d').forEach(function(p){p.classList.remove('dim');});
   }
   document.querySelectorAll('.panel3d').forEach(function(p){
-    p.addEventListener('click', function(){ open(p.dataset.sec); });
+    p.addEventListener('click', function(){ open(p.dataset.sec, p.dataset.anchor); });
   });
   document.querySelectorAll('[data-open]').forEach(function(a){
-    a.addEventListener('click', function(e){ e.preventDefault(); open(a.dataset.open); });
+    a.addEventListener('click', function(e){ e.preventDefault(); open(a.dataset.open, a.dataset.anchor); });
   });
   document.getElementById('brandHome').addEventListener('click', function(e){ e.preventDefault(); close(); });
   hud.addEventListener('click', function(e){ if (e.target === hud) close(); });
@@ -645,18 +670,12 @@
 
   /* search */
   var q = document.getElementById('holoSearch');
-  var IDX = [
-    ['metrics','metrics'],['turnaround','metrics'],['waiting','metrics'],['throughput','metrics'],
-    ['scheduling','scheduling'],['fcfs','scheduling'],['sjf','scheduling'],['srtf','scheduling'],['round robin','scheduling'],['rr','scheduling'],['priority','scheduling'],
-    ['deadlock','deadlock'],['banker','deadlock'],['rag','deadlock'],['wait-for','deadlock'],['detection','deadlock'],
-    ['allocation','allocation'],['first fit','allocation'],['best fit','allocation'],['worst fit','allocation'],['fragmentation','allocation'],
-    ['paging','paging'],['segmentation','paging'],['address','paging'],
-    ['replacement','replacement'],['fifo','replacement'],['lru','replacement'],['optimal','replacement'],['belady','replacement']
-  ];
+  var IDX = [['fcfs','scheduling'],['first come','scheduling'],['scheduling','scheduling'],['cpu','scheduling'],['gantt','scheduling'],['waiting','scheduling'],['turnaround','scheduling'],['convoy','scheduling'],['code','scheduling'],['queue','scheduling']];
   q.addEventListener('keydown', function(e){
     if (e.key !== 'Enter') return;
     var v = q.value.trim().toLowerCase(); if (!v) return;
     for (var i = 0; i < IDX.length; i++) if (IDX[i][0].indexOf(v) >= 0 || v.indexOf(IDX[i][0]) >= 0) { open(IDX[i][1]); q.blur(); return; }
+    open('scheduling'); q.blur();
   });
 
   /* parallax */
@@ -846,6 +865,120 @@
     document.addEventListener(ev, sync);
   });
   sync();
+})();
+</script>
+<script>
+(function(){
+  var SRC = [
+    "function fcfs(processes) {",
+    "  // FIFO: order by arrival,",
+    "  // ties keep the input order",
+    "  const q = processes",
+    "    .map((p, i) => ({ ...p, i }))",
+    "    .sort((a, b) =>",
+    "      a.arrival - b.arrival || a.i - b.i);",
+    "",
+    "  let clock = 0;",
+    "  const order = [], rows = [];",
+    "",
+    "  for (const p of q) {",
+    "    if (clock < p.arrival)",
+    "      clock = p.arrival;   // CPU idles",
+    "    const start = clock;",
+    "    const finish = start + p.burst;",
+    "    const turnaround = finish - p.arrival;",
+    "    const waiting = turnaround - p.burst;",
+    "    order.push(p.name);",
+    "    rows.push({ name: p.name, start,",
+    "      finish, turnaround, waiting });",
+    "    clock = finish;      // non-preemptive",
+    "  }",
+    "",
+    "  const avg = k =>",
+    "    rows.reduce((s, r) => s + r[k], 0)",
+    "      / rows.length;",
+    "",
+    "  return { order, rows,",
+    "    avgWaiting: avg('waiting'),",
+    "    avgTurnaround: avg('turnaround') };",
+    "}"
+  ].join('\n');
+
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function highlight(src){
+    var out = esc(src);
+    out = out.replace(/(\/\/[^\n]*)/g, '<span class="tok-c">$1</span>');
+    out = out.replace(/\b(function|const|let|var|return|for|of|if|new|=>)\b/g, '<span class="tok-k">$1</span>');
+    out = out.replace(/\b(processes|rows|order|clock|avg|fcfs)\b(?=\s*[=(.])/g, '<span class="tok-f">$1</span>');
+    out = out.replace(/\b(\d+)\b/g, '<span class="tok-n">$1</span>');
+    return out;
+  }
+  var pre = document.getElementById('codeSrc');
+  if (pre) pre.innerHTML = highlight(SRC);
+
+  function readInputs(){
+    var rows = [].slice.call(document.querySelectorAll('#procTable tbody tr'));
+    return rows.map(function(tr, i){
+      var at = tr.querySelector('input[data-p="at"]');
+      var bt = tr.querySelector('input[data-p="bt"]');
+      return { name: 'P' + (i + 1), arrival: Math.max(0, Number(at && at.value) || 0), burst: Math.max(1, Number(bt && bt.value) || 1) };
+    });
+  }
+
+  var out = document.getElementById('codeOut');
+  var status = document.getElementById('codeStatus');
+  var btn = document.getElementById('codeRun');
+  function run(){
+    var input = readInputs();
+    if (!input.length) { out.textContent = 'no processes'; return; }
+    var t0 = performance.now();
+    var res;
+    try {
+      var fn = new Function('processes', SRC + '\nreturn fcfs(processes);');
+      res = fn(input);
+    } catch (e) {
+      out.textContent = 'error: ' + e.message;
+      return;
+    }
+    var ms = Math.max(0.1, performance.now() - t0);
+    var lines = [];
+    lines.push('> fcfs(' + input.length + ' processes)');
+    lines.push('execution order: ' + res.order.join(' → '));
+    lines.push('');
+    lines.push('proc  start  finish  waiting  turnaround');
+    res.rows.forEach(function(r){
+      lines.push(
+        r.name.padEnd(5) + String(r.start).padStart(5) + String(r.finish).padStart(8) +
+        String(r.waiting).padStart(9) + String(r.turnaround).padStart(12));
+    });
+    lines.push('');
+    lines.push('avg waiting    = ' + res.avgWaiting.toFixed(2));
+    lines.push('avg turnaround = ' + res.avgTurnaround.toFixed(2));
+    out.textContent = lines.join('\n');
+    if (status) status.textContent = 'ran in ' + ms.toFixed(1) + ' ms';
+  }
+  if (btn) btn.addEventListener('click', run);
+
+  var count = document.getElementById('procCount');
+  if (count) count.addEventListener('change', function(){
+    var n = Math.min(12, Math.max(1, Number(count.value) || 1));
+    count.value = n;
+    var clear = document.querySelector('[data-proc-clear]');
+    var add = document.querySelector('[data-proc-add]');
+    if (clear) clear.click();
+    for (var k = 1; k < n; k++) if (add) add.click();
+    var first = document.querySelector('#procTable input[data-p="at"]');
+    if (first) first.focus();
+  });
+  var addBtn = document.querySelector('[data-proc-add]');
+  if (addBtn) addBtn.addEventListener('click', function(){
+    if (!count) return;
+    setTimeout(function(){ count.value = document.querySelectorAll('#procTable tbody tr').length; }, 0);
+  });
+  var clearBtn = document.querySelector('[data-proc-clear]');
+  if (clearBtn) clearBtn.addEventListener('click', function(){
+    if (count) setTimeout(function(){ count.value = document.querySelectorAll('#procTable tbody tr').length; }, 0);
+  });
 })();
 </script>
 </body>
