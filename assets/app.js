@@ -26,6 +26,7 @@
     if (!bootEl || bootEl.classList.contains('done')) return;
     bootEl.classList.add('done');
     document.body.classList.remove('is-booting');
+    setTimeout(function () { document.body.classList.add('ready'); }, 280);
     setTimeout(function () { if (bootEl && bootEl.parentNode) bootEl.parentNode.removeChild(bootEl); }, 900);
   }
 
@@ -58,6 +59,8 @@
       setTimeout(function () { if (!bootEl.classList.contains('done')) skip(); }, 2600);
     }
   }
+
+  if (!bootEl || reduce) document.body.classList.add('ready');
 
   /* ---------------- progress + nav ---------------- */
   var bar = document.getElementById('progress');
@@ -334,4 +337,69 @@
       input.focus();
     }
   });
+})();
+
+/* ============================================================
+   MOTION — reveal stagger + counting numbers
+   ============================================================ */
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+
+  /* --- stagger reveal children inside their own group --- */
+  Array.prototype.forEach.call(document.querySelectorAll('.reveal'), function (el) {
+    var sibs = Array.prototype.filter.call(el.parentNode.children, function (c) {
+      return c.classList && c.classList.contains('reveal');
+    });
+    var idx = sibs.indexOf(el);
+    if (idx > 0) el.style.transitionDelay = Math.min(idx, 7) * 55 + 'ms';
+  });
+
+  /* --- numbers count up when a panel renders --- */
+  var DUR = 420;
+
+  function parseNum(text) {
+    var m = String(text).match(/-?\d+(\.\d+)?/);
+    if (!m) return null;
+    var dec = m[1] ? m[1].length - 1 : 0;
+    return { v: parseFloat(m[0]), dec: dec, pct: /%/.test(text) };
+  }
+
+  function runCounters(box) {
+    var cells = box.querySelectorAll('b');
+    if (!cells.length) return;
+    var prev = box.__prev || [];
+    Array.prototype.forEach.call(cells, function (b, i) {
+      var target = parseNum(b.textContent);
+      if (!target) return;
+      var from = typeof prev[i] === 'number' ? prev[i] : 0;
+      prev[i] = target.v;
+      if (from === target.v) return;
+      var t0 = performance.now();
+      (function step(now) {
+        var k = Math.min(1, (now - t0) / DUR);
+        var e = 1 - Math.pow(1 - k, 3);
+        var v = from + (target.v - from) * e;
+        b.textContent = v.toFixed(target.dec) + (target.pct ? '%' : '');
+        if (k < 1) requestAnimationFrame(step);
+        else b.textContent = target.v.toFixed(target.dec) + (target.pct ? '%' : '');
+      })(t0);
+    });
+    box.__prev = prev;
+  }
+
+  var SEL = '.counters,#belady3c,#belady4c,#pagingStats,#dlStats,#pageStats';
+  var mo = new MutationObserver(function (records) {
+    var boxes = [];
+    records.forEach(function (r) {
+      Array.prototype.forEach.call(r.addedNodes, function (n) {
+        if (n.nodeType !== 1) return;
+        var box = n.closest ? n.closest(SEL) : null;
+        if (box && boxes.indexOf(box) < 0) boxes.push(box);
+      });
+    });
+    boxes.forEach(runCounters);
+  });
+  mo.observe(document.body, { childList: true, subtree: true });
 })();
