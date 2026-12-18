@@ -221,3 +221,18 @@ main{display:none}
 @media(max-width:900px){
   .fsbtn{position:static;transform:none;margin:18px auto 0;width:max-content}
 }
+
+/* FCFS project additions */
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:1200px){ .grid-3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} .grid-3 > .codecol{grid-column:1/-1} }
+@media(max-width:760px){ .grid-3{grid-template-columns:minmax(0,1fr)} }
+.codebox{max-height:236px;overflow:auto;border-radius:12px;border:1px solid rgba(110,190,255,.22);background:rgba(3,9,20,.78);padding:11px 13px}
+.codebox pre{margin:0;font:400 9.5px/1.62 var(--mono);color:#cfe6ff;white-space:pre;tab-size:2}
+.codebox .tok-k{color:#7fd2ff}
+.codebox .tok-f{color:#c8a8ff}
+.codebox .tok-s{color:#a8e6a0}
+.codebox .tok-n{color:#ffcf8a}
+.codebox .tok-c{color:#5f7d9e;font-style:italic}
+.outbox{max-height:150px;overflow:auto;border-radius:12px;border:1px solid rgba(110,190,255,.18);background:rgba(2,6,14,.86);padding:10px 12px}
+.outbox pre{margin:0;font:400 9.5px/1.6 var(--mono);color:#a9e7c8;white-space:pre}
+.btn.primary.sm{height:28px;padding:0 12px;font-size:10px}
