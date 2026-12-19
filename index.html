@@ -887,49 +887,119 @@
 </script>
 <script>
 (function(){
-  var SRC = [
-    "function fcfs(processes) {",
-    "  // FIFO: order by arrival,",
-    "  // ties keep the input order",
-    "  const q = processes",
-    "    .map((p, i) => ({ ...p, i }))",
-    "    .sort((a, b) =>",
-    "      a.arrival - b.arrival || a.i - b.i);",
-    "",
-    "  let clock = 0;",
-    "  const order = [], rows = [];",
-    "",
-    "  for (const p of q) {",
-    "    if (clock < p.arrival)",
-    "      clock = p.arrival;   // CPU idles",
-    "    const start = clock;",
-    "    const finish = start + p.burst;",
-    "    const turnaround = finish - p.arrival;",
-    "    const waiting = turnaround - p.burst;",
-    "    order.push(p.name);",
-    "    rows.push({ name: p.name, start,",
-    "      finish, turnaround, waiting });",
-    "    clock = finish;      // non-preemptive",
-    "  }",
-    "",
-    "  const avg = k =>",
-    "    rows.reduce((s, r) => s + r[k], 0)",
-    "      / rows.length;",
-    "",
-    "  return { order, rows,",
-    "    avgWaiting: avg('waiting'),",
-    "    avgTurnaround: avg('turnaround') };",
-    "}"
-  ].join('\n');
+  var SRC = String.raw`def enter_processes(need_priority=False):
+    n = int(input("Enter number of processes: "))
+    at, bt, pr = [], [], []
+
+    for i in range(1, n + 1):
+        pro = int(input(f"P{i} Arrival Time : "))
+        at.append(pro)
+        pro = int(input(f"P{i} Burst Time : "))
+        bt.append(pro)
+        if need_priority == True:
+            pro = int(input(f"P{i} Priority (lower number = higher priority) : "))
+            pr.append(pro)
+
+    return at, bt, pr
+
+
+def show_results(title, ct):
+    n = len(at)
+    use_pr = (len(pr) == n)                    # show the PR column only if priorities were entered
+
+    print("=" * 55)
+    print(title)
+    print("=" * 55)
+
+    if use_pr:
+        print("PID\t","AT\t","BT\t","PR\t","CT\t","TAT\t","WT")
+    else:
+        print("PID\t","AT\t","BT\t","CT\t","TAT\t","WT")
+
+    a_tat = 0.0
+    a_wt = 0.0
+    for i in range(n):
+        tat = ct[i] - at[i]
+        wt = tat - bt[i]
+        a_tat += tat
+        a_wt += wt
+        if use_pr:
+            print("P" + str(i+1), "\t", at[i], "\t", bt[i], "\t", pr[i], "\t", ct[i], "\t", tat, "\t", wt)
+        else:
+            print("P" + str(i+1), "\t", at[i], "\t", bt[i], "\t", ct[i], "\t", tat, "\t", wt)
+
+    a_tat = a_tat / n
+    a_wt = a_wt / n
+    print(f"\nAverage Turn around Time = {a_tat}")
+    print(f"Average Waiting Time = {a_wt}")
+
+
+n = len(at)
+ct = [0] * n              # completion times
+done = [0] * n            # 1 = process finished
+time = 0                  # Current clock
+count = 0                 # How many processes finished
+
+# pick == chosen process to run now
+while count < n:
+    pick = -1                            # No candidate chosen yet
+    for i in range(n):
+        if at[i] <= time and done[i] == 0:          # arrived and not finished
+            if pick == -1 or at[i] < at[pick]:      # we had none, or this one arrived earlier
+                pick = i
+
+    if pick == -1:                                                     # nobody arrived -> CPU idle
+        time += 1
+    else:                                                              # run it until it finishes
+        time = time + bt[pick]
+        ct[pick] = time
+        done[pick] = 1
+        count += 1
+
+show_results("1. FCFS", ct)
+
+
+n = len(at)
+ct = [0] * n              # completion times
+time = 0                  # Current clock
+
+# process indices sorted by arrival time
+order = sorted(range(n), key=lambda i: at[i])
+
+for i in order:
+    if time < at[i]:                       # CPU idle until the process arrives
+        time = at[i]
+    time += bt[i]                          # run it until it finishes
+    ct[i] = time
+
+show_results("1. FCFS", ct)
+`;
 
   function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-  function highlight(src){
-    var out = esc(src);
-    out = out.replace(/(\/\/[^\n]*)/g, '<span class="tok-c">$1</span>');
-    out = out.replace(/\b(function|const|let|var|return|for|of|if|new|=>)\b/g, '<span class="tok-k">$1</span>');
-    out = out.replace(/\b(processes|rows|order|clock|avg|fcfs)\b(?=\s*[=(.])/g, '<span class="tok-f">$1</span>');
+  function hlPlain(s){
+    var out = esc(s);
+    out = out.replace(/\b(def|return|if|elif|else|while|for|in|and|or|not|True|False|None|lambda)\b/g, '<span class="tok-k">$1</span>');
+    out = out.replace(/\b([A-Za-z_]\w*)\b(?=\s*\()/g, '<span class="tok-f">$1</span>');
     out = out.replace(/\b(\d+)\b/g, '<span class="tok-n">$1</span>');
     return out;
+  }
+  function hlCode(code){
+    var out = '', last = 0, m;
+    var re = /("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/g;
+    while ((m = re.exec(code)) !== null) {
+      out += hlPlain(code.slice(last, m.index));
+      out += '<span class="tok-s">' + esc(m[1]) + '</span>';
+      last = m.index + m[0].length;
+    }
+    out += hlPlain(code.slice(last));
+    return out;
+  }
+  function highlight(src){
+    return src.split('\n').map(function(line){
+      var i = line.indexOf('#');
+      if (i >= 0) return hlCode(line.slice(0, i)) + '<span class="tok-c">' + esc(line.slice(i)) + '</span>';
+      return hlCode(line);
+    }).join('\n');
   }
   var pre = document.getElementById('codeSrc');
   if (pre) pre.innerHTML = highlight(SRC);
@@ -946,33 +1016,68 @@
   var out = document.getElementById('codeOut');
   var status = document.getElementById('codeStatus');
   var btn = document.getElementById('codeRun');
+
+  function pyNum(x){ return Number.isInteger(x) ? x.toFixed(1) : String(x); }
+
+  // the same run as the listing above: pick the earliest arrived, unfinished process
+  function fcfs(processes){
+    var at = processes.map(function(p){ return p.arrival; });
+    var bt = processes.map(function(p){ return p.burst; });
+    var n = at.length;
+    var ct = [], done = [], i;
+    for (i = 0; i < n; i++) { ct.push(0); done.push(0); }
+    var time = 0;
+    var count = 0;
+    while (count < n) {
+      var pick = -1;
+      for (i = 0; i < n; i++) {
+        if (at[i] <= time && done[i] === 0) {
+          if (pick === -1 || at[i] < at[pick]) pick = i;
+        }
+      }
+      if (pick === -1) {
+        time += 1;
+      } else {
+        time = time + bt[pick];
+        ct[pick] = time;
+        done[pick] = 1;
+        count += 1;
+      }
+    }
+    var lines = [];
+    lines.push('='.repeat(55));
+    lines.push('1. FCFS');
+    lines.push('='.repeat(55));
+    lines.push('PID\t AT\t BT\t CT\t TAT\t WT');
+    var a_tat = 0.0, a_wt = 0.0;
+    for (i = 0; i < n; i++) {
+      var tat = ct[i] - at[i];
+      var wt = tat - bt[i];
+      a_tat += tat;
+      a_wt += wt;
+      lines.push('P' + (i + 1) + ' \t ' + at[i] + ' \t ' + bt[i] + ' \t ' + ct[i] + ' \t ' + tat + ' \t ' + wt);
+    }
+    a_tat = a_tat / n;
+    a_wt = a_wt / n;
+    lines.push('');
+    lines.push('Average Turn around Time = ' + pyNum(a_tat));
+    lines.push('Average Waiting Time = ' + pyNum(a_wt));
+    return lines.join('\n');
+  }
+
   function run(){
     var input = readInputs();
     if (!input.length) { out.textContent = 'no processes'; return; }
     var t0 = performance.now();
-    var res;
+    var text;
     try {
-      var fn = new Function('processes', SRC + '\nreturn fcfs(processes);');
-      res = fn(input);
+      text = fcfs(input);
     } catch (e) {
       out.textContent = 'error: ' + e.message;
       return;
     }
     var ms = Math.max(0.1, performance.now() - t0);
-    var lines = [];
-    lines.push('> fcfs(' + input.length + ' processes)');
-    lines.push('execution order: ' + res.order.join(' → '));
-    lines.push('');
-    lines.push('proc  start  finish  waiting  turnaround');
-    res.rows.forEach(function(r){
-      lines.push(
-        r.name.padEnd(5) + String(r.start).padStart(5) + String(r.finish).padStart(8) +
-        String(r.waiting).padStart(9) + String(r.turnaround).padStart(12));
-    });
-    lines.push('');
-    lines.push('avg waiting    = ' + res.avgWaiting.toFixed(2));
-    lines.push('avg turnaround = ' + res.avgTurnaround.toFixed(2));
-    out.textContent = lines.join('\n');
+    out.textContent = text;
     if (status) status.textContent = 'ran in ' + ms.toFixed(1) + ' ms';
   }
   if (btn) btn.addEventListener('click', run);
