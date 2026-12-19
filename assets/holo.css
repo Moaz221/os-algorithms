@@ -313,7 +313,7 @@ main{display:none}
 
 /* ---------- bigger type on the big screen ---------- */
 .hudbody .wrap{max-width:none;width:100%}
-.hudbody .grid-3{grid-template-columns:340px minmax(0,1fr) 468px;gap:16px}
+.hudbody .grid-3{grid-template-columns:320px minmax(0,1fr) 540px;gap:16px}
 .hudbody .panel{padding:14px 16px;border-radius:14px}
 .hudbody .panel-title{font-size:12px;margin-bottom:10px}
 .hudbody .matrix td,.hudbody .matrix th{padding:7px 7px;font-size:13.5px}
